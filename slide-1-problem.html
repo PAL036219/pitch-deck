@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRUIZR – The Problem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --surface: #161b22;
+  --surface-2: #1c222b;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f3ef;
+  --mute: #9ba3b0;
+  --or: #E85D26;
+  --or-glow: rgba(232, 93, 38, 0.22);
+  --cy: #00D2FF;
+  --red: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #07090c; overflow: hidden; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+
+#stage {
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  transform-origin: center;
+  position: relative;
+  padding: 64px 104px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(920px 520px at 92% -8%, rgba(232, 93, 38, 0.16), transparent 65%),
+    radial-gradient(640px 420px at 8% 105%, rgba(0, 210, 255, 0.07), transparent 60%),
+    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  overflow: hidden;
+}
+
+/* Subtle engineering grid */
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 75%);
+  pointer-events: none;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.eye-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--or);
+  box-shadow: 0 0 14px var(--or);
+}
+.eye {
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 4.5px;
+  color: var(--or);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 3px;
+  color: #7d8696;
+}
+.brand strong { color: var(--text); }
+.brand .sep { width: 1px; height: 20px; background: var(--line); }
+
+/* Hero header */
+.hero {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+}
+h1 {
+  font: 800 72px/1.08 'Sora', sans-serif;
+  letter-spacing: -1.5px;
+  margin-bottom: 14px;
+}
+h1 span {
+  background: linear-gradient(90deg, #ff7a45 0%, #E85D26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sub {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--mute);
+  max-width: 1180px;
+}
+
+/* Animated highway stage */
+.road {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #0b0e13 0%, #121720 100%);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  height: 276px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.road svg { display: block; width: 100%; height: 100%; }
+
+/* Highway animations */
+.dash { animation: dash 0.9s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -72; } }
+
+/* Lead convoy enters from left, rides through dead zone, pulls far ahead */
+.grp { animation: grp 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes grp {
+  0%   { transform: translateX(-260px); opacity: 0; }
+  8%   { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(1320px); opacity: 0; }
+}
+
+/* Trailing rider starts with convoy, then slows and stalls inside the dead zone */
+.lone { animation: lone 8.5s ease-out infinite; }
+@keyframes lone {
+  0%   { transform: translateX(-260px); opacity: 0; }
+  8%   { opacity: 1; }
+  42%  { transform: translateX(430px); opacity: 1; }
+  88%  { transform: translateX(430px); opacity: 1; }
+  100% { transform: translateX(430px); opacity: 0; }
+}
+
+/* SOS pulse only activates once the rider is stalled in the dead zone */
+.sos-group { animation: sosAppear 8.5s linear infinite; }
+@keyframes sosAppear {
+  0%, 36% { opacity: 0; }
+  44%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 1.5s ease-out infinite;
+}
+.ring-2 { animation-delay: 0.75s; }
+@keyframes ring {
+  from { transform: scale(0.5); opacity: 0.95; }
+  to   { transform: scale(2.4); opacity: 0; }
+}
+
+/* Cards grid */
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(28, 34, 43, 0.92) 0%, rgba(20, 25, 32, 0.95) 100%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--or), #ff8a5b);
+}
+.card.danger {
+  border-color: rgba(239, 68, 68, 0.28);
+  background: linear-gradient(180deg, rgba(44, 22, 26, 0.65) 0%, rgba(20, 22, 28, 0.96) 100%);
+}
+.card.danger::before {
+  background: linear-gradient(90deg, var(--red), #f87171);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.ic {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(232, 93, 38, 0.14);
+  border: 1px solid rgba(232, 93, 38, 0.25);
+  display: grid;
+  place-items: center;
+}
+.card.danger .ic {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pill {
+  font: 600 17px 'Inter', sans-serif;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(0, 210, 255, 0.1);
+  color: var(--cy);
+  border: 1px solid rgba(0, 210, 255, 0.18);
+}
+.card.danger .pill {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.28);
+}
+.num {
+  font: 700 18px 'Sora', sans-serif;
+  color: #4f5866;
+}
+
+h3 {
+  font: 700 30px/1.2 'Sora', sans-serif;
+  margin-bottom: 12px;
+  letter-spacing: -0.4px;
+}
+.card p {
+  font-size: 22px;
+  line-height: 1.48;
+  color: var(--mute);
+}
+.card b {
+  color: var(--text);
+  font-weight: 600;
+}
+.card .hl {
+  color: #ff7a45;
+  font-weight: 700;
+}
+
+/* Footer */
+.foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  color: #636c7a;
+}
+.foot-tag {
+  color: #8b94a3;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <div class="eye-wrap">
+      <span class="dot"></span>
+      <div class="eye">THE PROBLEM</div>
+    </div>
+    <div class="brand">
+      <strong>CRUIZR</strong>
+      <span class="sep"></span>
+      <span>02</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Group rides break down <span>on highways</span></h1>
+    <p class="sub">Indian riders rely on scattered apps or pricey hardware—leaving convoys blind the moment signal drops.</p>
+  </div>
+
+  <div class="road">
+    <svg viewBox="0 0 1712 276" aria-label="Animated highway showing a motorcycle convoy splitting as one rider stalls inside a network dead zone">
+      <defs>
+        <linearGradient id="deadGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.03"/>
+        </linearGradient>
+        <linearGradient id="beamCy" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#00D2FF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="beamOr" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#E85D26" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#E85D26" stop-opacity="0"/>
+        </linearGradient>
+        <g id="bike">
+          <circle cx="-22" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
+          <circle cx="24" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
+          <path d="M-22 0 L-6 -20 L16 -20 L24 0 M-6 -20 L4 -34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-8" y="-46" width="20" height="22" rx="8" fill="currentColor"/>
+          <circle cx="8" cy="-56" r="10" fill="currentColor"/>
+        </g>
+      </defs>
+
+      <!-- Dead Zone Area -->
+      <rect x="460" y="22" width="490" height="232" rx="22" fill="url(#deadGrad)" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="10 8"/>
+      <rect x="572" y="38" width="266" height="36" rx="18" fill="rgba(239,68,68,0.18)" stroke="rgba(239,68,68,0.4)" stroke-width="1.5"/>
+      <text x="705" y="62" fill="#fca5a5" font-family="Sora,sans-serif" font-weight="700" font-size="18" text-anchor="middle" letter-spacing="2">NETWORK DEAD ZONE</text>
+
+      <!-- Road Surface -->
+      <rect x="0" y="176" width="1712" height="78" fill="#141922"/>
+      <line x1="0" y1="176" x2="1712" y2="176" stroke="#2c3545" stroke-width="2.5"/>
+      <line x1="0" y1="254" x2="1712" y2="254" stroke="#2c3545" stroke-width="2.5"/>
+      <line class="dash" x1="0" y1="215" x2="1712" y2="215" stroke="#475366" stroke-width="4" stroke-dasharray="40 32"/>
+
+      <!-- Lead Convoy (3 Riders) -->
+      <g class="grp" style="color:#00D2FF">
+        <polygon points="442,190 520,174 520,214" fill="url(#beamCy)"/>
+        <use href="#bike" x="260" y="206" style="color:#00D2FF"/>
+        <use href="#bike" x="342" y="206" style="color:#6ce3ff"/>
+        <use href="#bike" x="424" y="206" style="color:#b8f2ff"/>
+        <rect x="242" y="96" width="210" height="36" rx="18" fill="rgba(0,210,255,0.14)" stroke="rgba(0,210,255,0.35)" stroke-width="1.5"/>
+        <text x="347" y="120" fill="#00D2FF" font-family="Sora,sans-serif" font-weight="700" font-size="18" text-anchor="middle">Convoy pulls ahead</text>
+      </g>
+
+      <!-- Trailing Rider (Stalls in Dead Zone) -->
+      <g class="lone" style="color:#E85D26">
+        <polygon points="282,190 350,176 350,212" fill="url(#beamOr)"/>
+        <use href="#bike" x="260" y="206"/>
+        <g class="sos-group">
+          <circle class="ring" cx="272" cy="156" r="22" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+          <circle class="ring ring-2" cx="272" cy="156" r="22" fill="none" stroke="#E85D26" stroke-width="2.5"/>
+          <rect x="138" y="96" width="268" height="38" rx="19" fill="#2a1417" stroke="#ef4444" stroke-width="2"/>
+          <text x="272" y="121" fill="#ff9e80" font-family="Sora,sans-serif" font-weight="700" font-size="18" text-anchor="middle">Left behind · No signal</text>
+        </g>
+      </g>
+
+      <!-- Right-side context label -->
+      <text x="1590" y="64" fill="#5e6878" font-family="Inter,sans-serif" font-weight="600" font-size="18" text-anchor="end">NH-44 / Mountain Passes</text>
+    </svg>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="top">
+        <div class="ic">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E85D26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8M12 13L5 4M12 13l7-9M5 4h5M5 4v5M19 4h-5M19 4v5"/></svg>
+        </div>
+        <div class="meta"><span class="pill">Coordination</span><span class="num">01</span></div>
+      </div>
+      <h3>Convoys Split</h3>
+      <p>Traffic and varying speeds stretch groups apart with <b>no shared live view</b> of who is behind.</p>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ic">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E85D26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6 6 0 000 9M16.5 7.5a6 6 0 010 9M4.5 4.5a10 10 0 000 15M19.5 4.5a10 10 0 010 15"/></svg>
+        </div>
+        <div class="meta"><span class="pill">Connectivity</span><span class="num">02</span></div>
+      </div>
+      <h3>Dead Zones</h3>
+      <p>Highways and hill passes drop cellular data—<b>cutting off calls</b> and WhatsApp voice notes.</p>
+    </div>
+
+    <div class="card danger">
+      <div class="top">
+        <div class="ic">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+        </div>
+        <div class="meta"><span class="pill">Safety</span><span class="num">03</span></div>
+      </div>
+      <h3>Unnoticed Crashes</h3>
+      <p>When a rider breaks down or crashes alone, <b>the group rides on</b> without knowing in time.</p>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ic">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E85D26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/></svg>
+        </div>
+        <div class="meta"><span class="pill">Affordability</span><span class="num">04</span></div>
+      </div>
+      <h3>Costly Hardware</h3>
+      <p>Helmet intercoms run <span class="hl">₹8,500–₹45,000+</span> per rider, pricing out everyday riding clubs.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Source: Intercom retail pricing (add verified retailer/brand sources), Dec 2026</span>
+    <span class="foot-tag">CRUIZR · Investor Deck</span>
+  </div>
+</div>
+<script>
+function fit() {
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = 'scale(' + s + ')';
+}
+addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>

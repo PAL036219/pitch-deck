@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRUIZR – Business Model Canvas (BMC)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --surface: #161b22;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f3ef;
+  --mute: #9ba3b0;
+  --or: #E85D26;
+  --am: #ff9d42;
+  --cy: #00D2FF;
+  --gr: #22c55e;
+  --red: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #07090c; overflow: hidden; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+
+#stage {
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  transform-origin: center;
+  position: relative;
+  padding: 50px 96px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(880px 520px at 50% 42%, rgba(232, 93, 38, 0.11), transparent 62%),
+    radial-gradient(760px 460px at 94% 106%, rgba(0, 210, 255, 0.10), transparent 60%),
+    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  overflow: hidden;
+}
+
+/* Subtle engineering grid */
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
+  pointer-events: none;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.eye-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--am);
+  box-shadow: 0 0 14px var(--am);
+}
+.eye {
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 4.5px;
+  color: var(--am);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 3px;
+  color: #7d8696;
+}
+.brand strong { color: var(--text); }
+.brand .sep { width: 1px; height: 20px; background: var(--line); }
+
+/* Hero header */
+.hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+h1 {
+  font: 800 58px/1.08 'Sora', sans-serif;
+  letter-spacing: -1.4px;
+}
+h1 span {
+  background: linear-gradient(90deg, #00D2FF 0%, #5eead4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sub {
+  font-size: 22px;
+  color: var(--mute);
+  font-weight: 400;
+}
+
+/* 9-Block BMC Grid */
+.bmc-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr;
+  grid-template-rows: 262px 262px 196px;
+  gap: 18px;
+}
+
+.box {
+  position: relative;
+  background: linear-gradient(180deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.97) 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 157, 66, 0.12);
+  border: 1px solid rgba(255, 157, 66, 0.25);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.box h4 {
+  font: 700 17px 'Sora', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--am);
+}
+
+.box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.box li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 18.5px;
+  line-height: 1.38;
+  color: #cbd5e1;
+}
+.box li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+}
+.box li strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Grid Placement */
+.kp   { grid-row: 1 / 3; grid-column: 1; }
+.ka   { grid-row: 1;     grid-column: 2; }
+.kr   { grid-row: 2;     grid-column: 2; }
+.vp   { grid-row: 1 / 3; grid-column: 3; }
+.cr   { grid-row: 1;     grid-column: 4; }
+.ch   { grid-row: 2;     grid-column: 4; }
+.cs   { grid-row: 1 / 3; grid-column: 5; }
+.cost { grid-row: 3;     grid-column: 1 / 3; }
+.rev  { grid-row: 3;     grid-column: 3 / 6; }
+
+/* Center Value Proposition Spotlight */
+.vp {
+  background: linear-gradient(180deg, rgba(232, 93, 38, 0.18) 0%, rgba(22, 26, 34, 0.98) 55%);
+  border: 1.5px solid rgba(232, 93, 38, 0.58);
+  box-shadow: 0 20px 48px rgba(232, 93, 38, 0.16);
+}
+.vp::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--or), #ff9d42);
+}
+.vp .ic {
+  background: rgba(232, 93, 38, 0.22);
+  border-color: rgba(232, 93, 38, 0.5);
+}
+.vp h4 { color: #ff8a5b; }
+.vp-pill {
+  font: 700 11px 'Sora', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--or);
+  color: #ffffff;
+}
+.vp ul { gap: 16px; }
+.vp li { font-size: 19.5px; color: #f1f5f9; }
+.vp li::before { background: var(--or); box-shadow: 0 0 8px var(--or); }
+
+/* Right-side Customer blocks subtle cyan tint */
+.cr .ic, .ch .ic, .cs .ic {
+  background: rgba(0, 210, 255, 0.12);
+  border-color: rgba(0, 210, 255, 0.28);
+}
+.cr h4, .ch h4, .cs h4 { color: var(--cy); }
+.cr li::before, .ch li::before, .cs li::before { background: var(--cy); }
+
+/* Bottom Cost Structure */
+.cost {
+  border-top: 4px solid var(--red);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(18, 22, 29, 0.97) 55%);
+}
+.cost .ic {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+.cost h4 { color: #f87171; }
+.cost li::before { background: var(--red); }
+
+/* Bottom Revenue Streams */
+.rev {
+  border-top: 4px solid var(--gr);
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.09) 0%, rgba(18, 22, 29, 0.97) 55%);
+}
+.rev .ic {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+.rev h4 { color: #4ade80; }
+.rev-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex: 1;
+}
+.rev-item {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+.rev-item strong {
+  display: block;
+  font: 700 17px 'Sora', sans-serif;
+  color: #4ade80;
+  margin-bottom: 5px;
+}
+.rev-item span {
+  font-size: 16.5px;
+  line-height: 1.38;
+  color: #dbe3ee;
+}
+
+/* Footer */
+.foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  color: #636c7a;
+}
+.foot-tag {
+  color: #8b94a3;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <div class="eye-wrap">
+      <span class="dot"></span>
+      <div class="eye">BUSINESS MODEL CANVAS</div>
+    </div>
+    <div class="brand">
+      <strong>CRUIZR</strong>
+      <span class="sep"></span>
+      <span>08</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>CRUIZR <span>9-Block Architecture</span></h1>
+    <p class="sub">Asset-light software economics powering community-led distribution and multi-phase monetization.</p>
+  </div>
+
+  <div class="bmc-grid">
+    <!-- 1. Key Partners -->
+    <div class="box kp">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Key Partners</h4>
+        </div>
+      </div>
+      <ul>
+        <li><strong>42+ Riding Clubs</strong> across Tier-1 &amp; Tier-2 hubs</li>
+        <li><strong>2-Wheeler OEMs</strong> (Honda, Royal Enfield, EVs)</li>
+        <li><strong>Lubricant &amp; Gear</strong> brands for sponsored rides</li>
+        <li><strong>Core Tech Stack:</strong> Agora, Google Maps &amp; RevenueCat</li>
+      </ul>
+    </div>
+
+    <!-- 2. Key Activities -->
+    <div class="box ka">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Key Activities</h4>
+        </div>
+      </div>
+      <ul>
+        <li><strong>VOX &amp; BLE Mesh</strong> R&amp;D</li>
+        <li>Crash SOS &amp; Live 3D Map</li>
+        <li>Club &amp; Creator Growth</li>
+      </ul>
+    </div>
+
+    <!-- 3. Key Resources -->
+    <div class="box kr">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h4>Key Resources</h4>
+        </div>
+      </div>
+      <ul>
+        <li>Cruizr Mobile App (Android + iOS)</li>
+        <li>Real-Time Convoy Backend</li>
+        <li><strong>800+ Rider</strong> organic community</li>
+      </ul>
+    </div>
+
+    <!-- 4. Value Proposition (Center Highlight) -->
+    <div class="box vp">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff8a5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h4>Value Proposition</h4>
+        </div>
+        <span class="vp-pill">Core</span>
+      </div>
+      <ul>
+        <li><strong>Zero-Hardware</strong> VOX Smart Intercom replacing ₹11K–₹46K+ gear</li>
+        <li><strong>Off-Grid BLE Mesh</strong> keeping convoys linked in dead zones</li>
+        <li><strong>Live 3D Convoy Radar</strong> &amp; glove-friendly HUD</li>
+        <li><strong>Automated Crash &amp; SOS</strong> alerts to the group</li>
+        <li><strong>Used Bike Parts Hub</strong> built for verified riders (Phase 3)</li>
+      </ul>
+    </div>
+
+    <!-- 5. Customer Relationships -->
+    <div class="box cr">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h4>Relationships</h4>
+        </div>
+      </div>
+      <ul>
+        <li>In-App Riding Clubs</li>
+        <li>Daily Challenges &amp; Badges</li>
+        <li>Group Rides &amp; Streaks</li>
+      </ul>
+    </div>
+
+    <!-- 6. Channels -->
+    <div class="box ch">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </div>
+          <h4>Channels</h4>
+        </div>
+      </div>
+      <ul>
+        <li>Google Play Store <strong>(Live)</strong></li>
+        <li>Apple App Store (Q1 Launch)</li>
+        <li>Organic Club Word-of-Mouth</li>
+      </ul>
+    </div>
+
+    <!-- 7. Customer Segments -->
+    <div class="box cs">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h4>Customer Segments</h4>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Weekend Touring</strong> &amp; highway riders</li>
+        <li><strong>Motorcycle &amp; College</strong> riding clubs</li>
+        <li><strong>Daily 2-Wheeler</strong> urban commuters</li>
+        <li><strong>Used Bike Part</strong> buyers &amp; sellers</li>
+      </ul>
+    </div>
+
+    <!-- 8. Cost Structure -->
+    <div class="box cost">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h4>Cost Structure</h4>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Infrastructure:</strong> Cloud servers, Google Maps APIs &amp; Agora voice minutes</li>
+        <li><strong>Operations:</strong> Mobile engineering, Play/App Store fees &amp; club event ops</li>
+      </ul>
+    </div>
+
+    <!-- 9. Revenue Streams -->
+    <div class="box rev">
+      <div class="box-head">
+        <div class="head-left">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h4>Revenue Streams</h4>
+        </div>
+      </div>
+      <div class="rev-cols">
+        <div class="rev-item">
+          <strong>1. Cruizr Pro Passes</strong>
+          <span>₹49/day · ₹159/mo · ₹379 Expedition</span>
+        </div>
+        <div class="rev-item">
+          <strong>2. Sponsored Rides</strong>
+          <span>OEMs (Honda, RE), lubricants &amp; gear brands</span>
+        </div>
+        <div class="rev-item">
+          <strong>3. Parts Marketplace</strong>
+          <span>Listing fees &amp; transaction commissions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>CRUIZR Business Model Canvas · Zero-hardware software margin structure</span>
+    <span class="foot-tag">CRUIZR · Investor Deck</span>
+  </div>
+</div>
+<script>
+function fit() {
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = 'scale(' + s + ')';
+}
+addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>

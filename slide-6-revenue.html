@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRUIZR – Revenue Model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --surface: #161b22;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f3ef;
+  --mute: #9ba3b0;
+  --or: #E85D26;
+  --am: #ff9d42;
+  --cy: #00D2FF;
+  --gr: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #07090c; overflow: hidden; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+
+#stage {
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  transform-origin: center;
+  position: relative;
+  padding: 54px 104px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(880px 520px at 10% -8%, rgba(34, 197, 94, 0.13), transparent 65%),
+    radial-gradient(760px 460px at 94% 106%, rgba(255, 157, 66, 0.14), transparent 62%),
+    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  overflow: hidden;
+}
+
+/* Subtle engineering grid */
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
+  pointer-events: none;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.eye-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gr);
+  box-shadow: 0 0 14px var(--gr);
+}
+.eye {
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 4.5px;
+  color: #4ade80;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 3px;
+  color: #7d8696;
+}
+.brand strong { color: var(--text); }
+.brand .sep { width: 1px; height: 20px; background: var(--line); }
+
+/* Hero header */
+.hero {
+  position: relative;
+  z-index: 2;
+}
+h1 {
+  font: 800 66px/1.08 'Sora', sans-serif;
+  letter-spacing: -1.5px;
+  margin-bottom: 10px;
+}
+h1 span {
+  background: linear-gradient(90deg, #ff9d42 0%, #E85D26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sub {
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--mute);
+  max-width: 1340px;
+}
+
+/* 3-Column Revenue Grid */
+.grid-3 {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.98) 100%);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
+}
+.card.p1 { border-top: 4px solid var(--or); }
+.card.p2 { border-top: 4px solid var(--cy); }
+.card.p3 { border-top: 4px solid var(--gr); }
+
+/* Realistic Photo Header */
+.photo-head {
+  position: relative;
+  height: 182px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b2432 0%, #10151e 100%);
+}
+.photo-head img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(1.05) contrast(1.04) brightness(0.84);
+}
+.photo-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0.25) 0%, rgba(14, 17, 22, 0.12) 45%, rgba(24, 29, 38, 1) 100%);
+}
+
+.photo-overlay {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  font: 700 14px 'Sora', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  backdrop-filter: blur(10px);
+}
+.b-now { background: rgba(232, 93, 38, 0.88); color: #fff; border: 1px solid rgba(255, 180, 140, 0.45); }
+.b-fut { background: rgba(10, 28, 38, 0.86); color: #5eead4; border: 1px solid rgba(0, 210, 255, 0.55); }
+.b-mkt { background: rgba(12, 34, 22, 0.86); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.55); }
+
+.ic-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(14, 17, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+}
+
+/* Card Body */
+.card-body {
+  padding: 16px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card h3 {
+  font: 800 29px/1.2 'Sora', sans-serif;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: -0.4px;
+}
+
+.card-desc {
+  font-size: 19px;
+  line-height: 1.46;
+  color: var(--mute);
+  margin-bottom: 20px;
+}
+.card-desc b { color: #f1f5f9; font-weight: 600; }
+
+/* Pricing Tiers (Card 1) */
+.tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+.tier {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.tier.featured {
+  background: rgba(232, 93, 38, 0.12);
+  border-color: rgba(232, 93, 38, 0.42);
+}
+.tier-name {
+  font: 700 19px 'Sora', sans-serif;
+  color: #ffffff;
+}
+.tier-desc {
+  font-size: 15px;
+  color: #9ba3b0;
+  margin-top: 3px;
+}
+.tier-price {
+  font: 800 24px 'Sora', sans-serif;
+  color: #ff9d42;
+  white-space: nowrap;
+}
+
+/* Feature Bullets (Cards 2 & 3) */
+.pts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.pts li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+.pts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.p2 .pts li::before { background: var(--cy); box-shadow: 0 0 8px var(--cy); }
+.p3 .pts li::before { background: var(--gr); box-shadow: 0 0 8px var(--gr); }
+.pts strong { color: #ffffff; font-weight: 600; }
+
+/* Bottom Stream Tag inside Cards 2 & 3 */
+.stream-foot {
+  margin-top: auto;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font: 600 17px 'Inter', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.p2 .stream-foot {
+  background: rgba(0, 210, 255, 0.09);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  color: #a5f3fc;
+}
+.p3 .stream-foot {
+  background: rgba(34, 197, 94, 0.09);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #bbf7d0;
+}
+.stream-foot strong {
+  font-family: 'Sora', sans-serif;
+  color: #ffffff;
+}
+
+/* Bottom Flywheel Strip */
+.flywheel {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(232, 93, 38, 0.14) 0%, rgba(22, 27, 34, 0.94) 40%, rgba(34, 197, 94, 0.12) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.fw-label {
+  flex: none;
+  font: 700 15px 'Sora', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #0e1116;
+  background: linear-gradient(90deg, #ff9d42, #E85D26);
+  padding: 9px 18px;
+  border-radius: 10px;
+}
+.fw-steps {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 600 20px 'Inter', sans-serif;
+  color: #e2e8f0;
+}
+.fw-steps .arr { color: #64748b; font-weight: 700; }
+.fw-steps b { color: #ffffff; }
+
+/* Footer */
+.foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  color: #636c7a;
+}
+.foot-tag {
+  color: #8b94a3;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <div class="eye-wrap">
+      <span class="dot"></span>
+      <div class="eye">REVENUE MODEL</div>
+    </div>
+    <div class="brand">
+      <strong>CRUIZR</strong>
+      <span class="sep"></span>
+      <span>07</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>3-Phase <span>Monetization Engine</span></h1>
+    <p class="sub">Immediate SaaS-style Pro passes today, scaling into brand-sponsored rides and a dedicated bike-parts marketplace.</p>
+  </div>
+
+  <div class="grid-3">
+    <!-- Phase 1: Cruizr Pro Plans -->
+    <div class="card p1">
+      <div class="photo-head">
+        <img src="https://bikershoppee.com/cdn/shop/files/IMG-20241210-WA0002.jpg?v=1733816003&width=1500" alt="Motorcycle rider with helmet smartphone mount">
+        <div class="photo-overlay">
+          <span class="badge b-now">Phase 1 · Active Now</span>
+          <div class="ic-pill">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Cruizr Pro Plans</h3>
+        <p class="card-desc">Flexible passes built for weekend riders, daily commuters, and multi-day highway tours:</p>
+        <div class="tiers">
+          <div class="tier">
+            <div>
+              <div class="tier-name">1-Day Pass</div>
+              <div class="tier-desc">Unlimited BLE Mesh + 7 hrs Internet Intercom</div>
+            </div>
+            <div class="tier-price">₹49</div>
+          </div>
+          <div class="tier featured">
+            <div>
+              <div class="tier-name">Monthly Plan</div>
+              <div class="tier-desc">Unlimited BLE Mesh + 25 hrs Internet Intercom</div>
+            </div>
+            <div class="tier-price">₹159/mo</div>
+          </div>
+          <div class="tier">
+            <div>
+              <div class="tier-name">Expedition Plan</div>
+              <div class="tier-desc">Unlimited BLE Mesh + 65 hrs Internet Intercom</div>
+            </div>
+            <div class="tier-price">₹379</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: Sponsored Rides -->
+    <div class="card p2">
+      <div class="photo-head">
+        <img src="https://cdn.spitiriders.com/bike-tours/spiti-bike-expedition-motorcycle-convoy.webp" alt="Motorcycle group convoy riding on Indian mountain highway">
+        <div class="photo-overlay">
+          <span class="badge b-fut">Phase 2 · Brand Partnerships</span>
+          <div class="ic-pill">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Sponsored Rides</h3>
+        <p class="card-desc">Monetizing active riding clubs and group convoys through targeted brand activations:</p>
+        <ul class="pts">
+          <li><strong>OEMs:</strong> Sponsored rides with Honda, Royal Enfield, and EV two-wheeler brands.</li>
+          <li><strong>Lubricants &amp; Gear:</strong> Engine oil, helmet, and riding-jacket campaign launches.</li>
+          <li><strong>Club Challenges:</strong> Branded badges, distance leaderboards, and weekend ride events.</li>
+        </ul>
+        <div class="stream-foot">
+          <span>Model</span>
+          <strong>Campaign Fees + Event Sponsorships</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3: Used Bike Parts Marketplace -->
+    <div class="card p3">
+      <div class="photo-head">
+        <img src="https://okbike.in/uploads/garages/biz_1652_05de721686.webp" alt="Motorcycle spare parts and workshop components">
+        <div class="photo-overlay">
+          <span class="badge b-mkt">Phase 3 · Commerce</span>
+          <div class="ic-pill">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Used Bike Parts Marketplace</h3>
+        <p class="card-desc">India's <b>first dedicated marketplace</b> built exclusively for used motorcycle parts—without generic classifieds clutter:</p>
+        <ul class="pts">
+          <li><strong>Verified Listings:</strong> Riders list and buy authentic spare parts, exhausts, and accessories.</li>
+          <li><strong>Zero Clutter:</strong> Purpose-built bike-model filters instead of noisy OLX feeds.</li>
+          <li><strong>High-Intent Community:</strong> Built directly inside the app riders already use every weekend.</li>
+        </ul>
+        <div class="stream-foot">
+          <span>Model</span>
+          <strong>Listing Fees + Transaction Commission</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monetization Flywheel -->
+  <div class="flywheel">
+    <span class="fw-label">Revenue Flywheel</span>
+    <div class="fw-steps">
+      <span><b>Free Convoy Utility</b></span>
+      <span class="arr">→</span>
+      <span><b>Pro Passes</b> (Immediate Cashflow)</span>
+      <span class="arr">→</span>
+      <span><b>Club Scale</b> (Sponsored Rides)</span>
+      <span class="arr">→</span>
+      <span><b>Parts Marketplace</b> (High-Margin GMV)</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Phase 1 pricing live/planned for Android &amp; iOS · Phase 2 &amp; 3 roll out as club density scales across Tier-1 &amp; Tier-2 cities</span>
+    <span class="foot-tag">CRUIZR · Investor Deck</span>
+  </div>
+</div>
+<script>
+function fit() {
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = 'scale(' + s + ')';
+}
+addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>

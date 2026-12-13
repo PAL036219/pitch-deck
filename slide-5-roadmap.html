@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRUIZR – Traction &amp; 1-Year Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --surface: #161b22;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f3ef;
+  --mute: #9ba3b0;
+  --or: #E85D26;
+  --am: #ff9d42;
+  --cy: #00D2FF;
+  --gr: #22c55e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #07090c; overflow: hidden; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+
+#stage {
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  transform-origin: center;
+  position: relative;
+  padding: 58px 104px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(880px 520px at 10% -8%, rgba(34, 197, 94, 0.14), transparent 65%),
+    radial-gradient(760px 460px at 94% 106%, rgba(232, 93, 38, 0.14), transparent 62%),
+    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  overflow: hidden;
+}
+
+/* Subtle engineering grid */
+#stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
+  pointer-events: none;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.eye-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gr);
+  box-shadow: 0 0 14px var(--gr);
+}
+.eye {
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 4.5px;
+  color: #4ade80;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 700 20px 'Sora', sans-serif;
+  letter-spacing: 3px;
+  color: #7d8696;
+}
+.brand strong { color: var(--text); }
+.brand .sep { width: 1px; height: 20px; background: var(--line); }
+
+/* Hero header */
+.hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+h1 {
+  font: 800 66px/1.08 'Sora', sans-serif;
+  letter-spacing: -1.5px;
+  margin-bottom: 10px;
+}
+h1 span {
+  background: linear-gradient(90deg, #4ade80 0%, #5eead4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sub {
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.zero-cac {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+.zero-cac .pulse-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 14px #4ade80;
+}
+.zero-cac strong {
+  font: 800 22px 'Sora', sans-serif;
+  color: #4ade80;
+  letter-spacing: 0.5px;
+}
+.zero-cac span {
+  font-size: 16px;
+  color: #bbf7d0;
+  display: block;
+}
+
+/* 6 Traction KPIs */
+.kpi-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+.kpi {
+  position: relative;
+  background: linear-gradient(180deg, rgba(28, 34, 43, 0.92) 0%, rgba(18, 23, 30, 0.96) 100%);
+  border: 1px solid rgba(74, 222, 128, 0.22);
+  border-radius: 22px;
+  padding: 26px 20px 24px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.kpi::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #22c55e, #5eead4);
+}
+.kpi-val {
+  font: 800 40px/1.1 'Sora', sans-serif;
+  color: #ffffff;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+.kpi-val em {
+  font-style: normal;
+  font-size: 24px;
+  color: #4ade80;
+  margin-left: 2px;
+}
+.kpi-lbl {
+  font-size: 18px;
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+.kpi-sub {
+  margin-top: 8px;
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+/* Roadmap Section */
+.roadmap-wrap {
+  position: relative;
+  z-index: 2;
+}
+.roadmap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.roadmap-title {
+  font: 700 20px 'Sora', sans-serif;
+  color: #ff9d42;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+.roadmap-note {
+  font-size: 18px;
+  color: #7c8696;
+  font-weight: 500;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+  padding-top: 26px;
+}
+
+/* Horizontal Progress Rail */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 36px;
+  right: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4ade80 0%, #00D2FF 35%, #ff9d42 70%, #E85D26 100%);
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.25);
+}
+
+.q-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(28, 34, 43, 0.92) 0%, rgba(20, 25, 32, 0.96) 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 256px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+/* Node sitting on the progress rail */
+.q-node {
+  position: absolute;
+  top: -26px;
+  left: 28px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0e1116;
+  border: 5px solid var(--node-color);
+  box-shadow: 0 0 16px var(--node-color);
+}
+.q1 { --node-color: #4ade80; border-top: 3px solid rgba(74, 222, 128, 0.5); }
+.q2 { --node-color: #00D2FF; border-top: 3px solid rgba(0, 210, 255, 0.5); }
+.q3 { --node-color: #ff9d42; border-top: 3px solid rgba(255, 157, 66, 0.5); }
+.q4 { --node-color: #E85D26; border-top: 3px solid rgba(232, 93, 38, 0.65); }
+
+.q-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.q-tag {
+  font: 800 18px 'Sora', sans-serif;
+  letter-spacing: 1.5px;
+  color: var(--node-color);
+}
+.q-target {
+  font: 700 16px 'Sora', sans-serif;
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.q-card h3 {
+  font: 700 27px/1.2 'Sora', sans-serif;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+.q-card p {
+  font-size: 20px;
+  line-height: 1.48;
+  color: var(--mute);
+}
+.q-card b {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* Footer */
+.foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  color: #636c7a;
+}
+.foot-tag {
+  color: #8b94a3;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <div class="eye-wrap">
+      <span class="dot"></span>
+      <div class="eye">TRACTION &amp; 1-YEAR ROADMAP</div>
+    </div>
+    <div class="brand">
+      <strong>CRUIZR</strong>
+      <span class="sep"></span>
+      <span>06</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>45 Days Live: <span>100% Organic Traction</span></h1>
+      <p class="sub">Launched late October 2026 on Google Play—validating rider demand and club adoption from day one.</p>
+    </div>
+    <div class="zero-cac">
+      <span class="pulse-dot"></span>
+      <div>
+        <strong>₹0 Paid Marketing</strong>
+        <span>Pure word-of-mouth &amp; club referrals</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 Traction KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val">1,000+</div>
+      <div class="kpi-lbl">Play Store Downloads</div>
+      <div class="kpi-sub">4.6 ★ Rating</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">800+</div>
+      <div class="kpi-lbl">Registered Riders</div>
+      <div class="kpi-sub">Active Accounts</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">600+</div>
+      <div class="kpi-lbl">Completed Rides</div>
+      <div class="kpi-sub">Logged in App</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">4,800+<em>km</em></div>
+      <div class="kpi-lbl">Distance Driven</div>
+      <div class="kpi-sub">Highway &amp; City</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">42</div>
+      <div class="kpi-lbl">Riding Clubs</div>
+      <div class="kpi-sub">150+ Riders · 35+ Rides</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">3,351<em>m</em></div>
+      <div class="kpi-lbl">VOX Intercom Audio</div>
+      <div class="kpi-sub">Hands-Free Usage</div>
+    </div>
+  </div>
+
+  <!-- 12-Month Execution Roadmap -->
+  <div class="roadmap-wrap">
+    <div class="roadmap-head">
+      <div class="roadmap-title">Next 12-Month Execution Roadmap</div>
+      <div class="roadmap-note">Target trajectory: 10K → 100K+ Active Riders</div>
+    </div>
+
+    <div class="timeline">
+      <div class="q-card q1">
+        <div class="q-node"></div>
+        <div>
+          <div class="q-top">
+            <span class="q-tag">Q1</span>
+            <span class="q-target">10K+ Riders</span>
+          </div>
+          <h3>Scale &amp; iOS</h3>
+          <p>Launch <b>iOS App Store</b> and <b>Cruizr Pro</b> subscriptions; finalize off-grid BLE Mesh.</p>
+        </div>
+      </div>
+
+      <div class="q-card q2">
+        <div class="q-node"></div>
+        <div>
+          <div class="q-top">
+            <span class="q-tag">Q2</span>
+            <span class="q-target">25K+ Riders</span>
+          </div>
+          <h3>Clubs &amp; Creators</h3>
+          <p>Onboard <b>150+ riding clubs</b> and roll out creator rewards to accelerate organic referrals.</p>
+        </div>
+      </div>
+
+      <div class="q-card q3">
+        <div class="q-node"></div>
+        <div>
+          <div class="q-top">
+            <span class="q-tag">Q3</span>
+            <span class="q-target">50K+ Riders</span>
+          </div>
+          <h3>City Expansion</h3>
+          <p>Expand across <b>10+ Indian cities</b>; partner with riding gear brands and dealerships.</p>
+        </div>
+      </div>
+
+      <div class="q-card q4">
+        <div class="q-node"></div>
+        <div>
+          <div class="q-top">
+            <span class="q-tag">Q4</span>
+            <span class="q-target">100K+ Riders</span>
+          </div>
+          <h3>100K+ &amp; OEMs</h3>
+          <p>Scale to <b>100,000+ active riders</b>, pilot OEM integrations, and host nationwide convoy events.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Traction data: Google Play &amp; internal CRUIZR analytics (Oct–Dec 2026) · 12-month roadmap targets are projected milestones</span>
+    <span class="foot-tag">CRUIZR · Investor Deck</span>
+  </div>
+</div>
+<script>
+function fit() {
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = 'scale(' + s + ')';
+}
+addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>
