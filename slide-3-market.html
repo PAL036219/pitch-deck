@@ -4,28 +4,23 @@
 <meta charset="UTF-8">
 <title>CRUIZR – Market Analysis (TAM | SAM | SOM)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --mute: #9ba3b0;
-  --or: #E85D26;
-  --am: #ff9d42;
-  --cy: #00D2FF;
-  --gr: #22c55e;
+  --orange: #F24E1E;
+  --purple: #6222E6;
+  --lime: #B4F000;
+  --black: #111111;
+  --white: #FFFFFF;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #07090c; overflow: hidden; }
+html, body { height: 100%; background: #111111; overflow: hidden; }
 body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--white);
 }
 
 #stage {
@@ -34,28 +29,12 @@ body {
   flex: none;
   transform-origin: center;
   position: relative;
-  padding: 58px 104px 48px;
+  padding: 54px 96px 46px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background:
-    radial-gradient(880px 520px at 14% 52%, rgba(0, 210, 255, 0.11), transparent 65%),
-    radial-gradient(760px 460px at 94% 104%, rgba(232, 93, 38, 0.14), transparent 62%),
-    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  background: var(--orange);
   overflow: hidden;
-}
-
-/* Subtle engineering grid */
-#stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
-  pointer-events: none;
 }
 
 /* Top bar */
@@ -63,235 +42,234 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 2;
 }
-.eye-wrap {
-  display: flex;
+.eye-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  background: var(--black);
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--lime);
 }
-.dot {
+.eye-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--cy);
-  box-shadow: 0 0 14px var(--cy);
-}
-.eye {
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 4.5px;
-  color: var(--cy);
+  background: var(--lime);
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  color: #7d8696;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.8);
 }
-.brand strong { color: var(--text); }
-.brand .sep { width: 1px; height: 20px; background: var(--line); }
+.brand strong { color: var(--white); }
+.brand .sep { width: 2px; height: 18px; background: rgba(255, 255, 255, 0.3); }
 
-/* Hero header */
+/* Hero */
 .hero {
-  position: relative;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 h1 {
-  font: 800 68px/1.08 'Sora', sans-serif;
-  letter-spacing: -1.5px;
-  margin-bottom: 10px;
+  font-family: 'Anton', sans-serif;
+  font-size: 94px;
+  line-height: 0.98;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
 }
-h1 span {
-  background: linear-gradient(90deg, #ff7a45 0%, #E85D26 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.sticker-purple {
+  display: inline-block;
+  background: var(--purple);
+  color: var(--white);
+  padding: 4px 22px;
+  border-radius: 14px;
+  transform: rotate(-2deg);
+  margin: 0 6px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.22);
+}
+.sticker-lime {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--black);
+  padding: 4px 22px;
+  border-radius: 14px;
+  transform: rotate(1.5deg);
+  margin: 0 6px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.22);
 }
 .sub {
   font-size: 26px;
-  font-weight: 400;
-  color: var(--mute);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
   max-width: 1320px;
 }
 
-/* Main split layout */
-.market-layout {
-  position: relative;
-  z-index: 2;
+/* 3 Big TAM / SAM / SOM Stat Blocks */
+.stats-grid {
   display: grid;
-  grid-template-columns: 640px 1fr;
-  gap: 56px;
-  align-items: center;
-}
-
-/* Left: Radar Concentric Visual */
-.rings-box {
-  background: linear-gradient(180deg, rgba(16, 21, 29, 0.9) 0%, rgba(12, 16, 22, 0.95) 100%);
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  height: 620px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
-}
-.rings-box svg {
-  width: 580px;
-  height: 580px;
-  overflow: visible;
-}
-.orbit {
-  transform-origin: 290px 290px;
-  animation: spin 18s linear infinite;
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-.som-pulse {
-  transform-origin: 290px 290px;
-  animation: somPulse 2.4s ease-out infinite;
-}
-@keyframes somPulse {
-  0%   { transform: scale(0.95); opacity: 0.75; }
-  100% { transform: scale(1.28); opacity: 0; }
-}
-
-/* Right: 3 Stacked Market Cards */
-.cards {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.card {
-  position: relative;
-  background: linear-gradient(180deg, rgba(28, 34, 43, 0.92) 0%, rgba(20, 25, 32, 0.95) 100%);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 26px 30px;
-  display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  align-items: center;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-  overflow: hidden;
+  align-items: stretch;
 }
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 6px;
+.stat-card {
+  background: var(--white);
+  color: var(--black);
+  border-radius: 28px;
+  padding: 36px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+  box-shadow: 0 18px 0 rgba(0, 0, 0, 0.16);
 }
-.card.tam::before { background: linear-gradient(180deg, var(--cy), #5eead4); }
-.card.sam::before { background: linear-gradient(180deg, var(--am), #f59e0b); }
-.card.som::before { background: linear-gradient(180deg, var(--or), #ff7a45); }
-.card.som {
-  border-color: rgba(232, 93, 38, 0.35);
-  background: linear-gradient(90deg, rgba(232, 93, 38, 0.12) 0%, rgba(22, 27, 34, 0.96) 35%);
+.stat-card.purple-card {
+  background: var(--purple);
+  color: var(--white);
 }
-
-/* Left metric column inside each card */
-.metric-col {
-  border-right: 1px solid var(--line);
-  padding-right: 22px;
-}
-.tier-tag {
-  display: inline-block;
-  font: 700 15px 'Sora', sans-serif;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.card.tam .tier-tag { color: var(--cy); }
-.card.sam .tier-tag { color: var(--am); }
-.card.som .tier-tag { color: #ff8a5b; }
-
-.big-num {
-  font: 800 38px/1.1 'Sora', sans-serif;
-  color: #fff;
-  letter-spacing: -1px;
-}
-.sub-num {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--mute);
-  margin-top: 6px;
+.stat-card.black-card {
+  background: var(--black);
+  color: var(--white);
 }
 
-/* Right detail column inside each card */
-.detail-top {
+.tier-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 }
-.card h3 {
-  font: 700 25px/1.2 'Sora', sans-serif;
-  color: #fff;
+.tier-badge {
+  display: inline-block;
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 10px;
+  transform: rotate(-2deg);
+}
+.stat-card .tier-badge {
+  background: var(--orange);
+  color: var(--white);
+}
+.stat-card.purple-card .tier-badge {
+  background: var(--lime);
+  color: var(--black);
+}
+.stat-card.black-card .tier-badge {
+  background: var(--orange);
+  color: var(--white);
 }
 .src-pill {
-  flex: none;
-  font: 600 14px 'Inter', sans-serif;
-  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 14px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  background: rgba(0, 0, 0, 0.08);
+  color: #333333;
 }
-.card p {
+.stat-card.purple-card .src-pill,
+.stat-card.black-card .src-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.big-num {
+  font-family: 'Anton', sans-serif;
+  font-size: 76px;
+  line-height: 0.95;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.stat-card.black-card .big-num {
+  color: var(--lime);
+}
+.sub-num {
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.72;
+  margin-bottom: 24px;
+}
+
+.divider {
+  height: 2px;
+  background: rgba(0, 0, 0, 0.1);
+  margin-bottom: 22px;
+}
+.stat-card.purple-card .divider,
+.stat-card.black-card .divider {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.stat-card h3 {
+  font-family: 'Anton', sans-serif;
+  font-size: 32px;
+  line-height: 1.08;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.stat-card p {
   font-size: 20px;
   line-height: 1.48;
-  color: var(--mute);
+  font-weight: 500;
+  opacity: 0.88;
 }
-.card b { color: var(--text); font-weight: 600; }
-.card .hl-cy { color: #5eead4; font-weight: 700; }
-.card .hl-am { color: #fbbf24; font-weight: 700; }
-.card .hl-or { color: #ff8a5b; font-weight: 700; }
+.stat-card b { font-weight: 800; }
+.hl-purple { color: var(--purple); font-weight: 800; }
+.hl-lime { color: var(--lime); font-weight: 800; }
+.hl-orange { color: var(--orange); font-weight: 800; }
 
-/* Bottom ARR Formula strip inside SOM card */
 .arr-strip {
-  margin-top: 12px;
+  margin-top: 20px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  background: rgba(232, 93, 38, 0.14);
-  border: 1px solid rgba(232, 93, 38, 0.35);
-  font: 600 17px 'Inter', sans-serif;
-  color: #ffe4d6;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 18px;
+  font-weight: 700;
 }
 .arr-strip strong {
-  color: #fff;
-  font-family: 'Sora', sans-serif;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.5px;
 }
 
 /* Footer */
 .foot {
-  position: relative;
-  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 18px;
-  color: #636c7a;
+  font-size: 17px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
 }
 .foot-tag {
-  color: #8b94a3;
-  font-weight: 500;
+  color: var(--white);
+  font-weight: 800;
 }
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="topbar">
-    <div class="eye-wrap">
-      <span class="dot"></span>
-      <div class="eye">MARKET ANALYSIS</div>
+    <div class="eye-pill">
+      <span class="eye-dot"></span>
+      <span>MARKET ANALYSIS</span>
     </div>
     <div class="brand">
       <strong>CRUIZR</strong>
@@ -301,110 +279,57 @@ h1 span {
   </div>
 
   <div class="hero">
-    <h1>A <span>$29.4B</span> Market Growing at 30%+ CAGR</h1>
+    <h1>A <span class="sticker-purple">$29.4B</span> MARKET GROWING AT <span class="sticker-lime">30%+ CAGR</span></h1>
     <p class="sub">India leads global two-wheeler volume while connected motorcycle software scales rapidly across Tier-1 &amp; Tier-2 hubs.</p>
   </div>
 
-  <div class="market-layout">
-    <!-- Left: Concentric Radar Graphic -->
-    <div class="rings-box">
-      <svg viewBox="0 0 580 580" aria-label="Concentric market sizing diagram: TAM 29.4 billion dollars, SAM 570 million dollars, SOM 100K active riders in Year 1">
-        <defs>
-          <radialGradient id="tamFill" cx="50%" cy="50%" r="50%">
-            <stop offset="65%" stop-color="#00D2FF" stop-opacity="0.02"/>
-            <stop offset="100%" stop-color="#00D2FF" stop-opacity="0.14"/>
-          </radialGradient>
-          <radialGradient id="samFill" cx="50%" cy="50%" r="50%">
-            <stop offset="55%" stop-color="#ff9d42" stop-opacity="0.04"/>
-            <stop offset="100%" stop-color="#ff9d42" stop-opacity="0.18"/>
-          </radialGradient>
-          <radialGradient id="somFill" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ff7a45" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#E85D26" stop-opacity="0.22"/>
-          </radialGradient>
-        </defs>
-
-        <!-- Crosshairs -->
-        <line x1="290" y1="16" x2="290" y2="564" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <line x1="16" y1="290" x2="564" y2="290" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-dasharray="6 6"/>
-
-        <!-- TAM Outer Ring -->
-        <circle cx="290" cy="290" r="262" fill="url(#tamFill)" stroke="rgba(0,210,255,0.45)" stroke-width="2.5"/>
-        <!-- Subtle rotating radar arc -->
-        <g class="orbit">
-          <path d="M 290 28 A 262 262 0 0 1 475 105" fill="none" stroke="#00D2FF" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="475" cy="105" r="6" fill="#00D2FF"/>
-        </g>
-
-        <!-- SAM Middle Ring -->
-        <circle cx="290" cy="290" r="176" fill="url(#samFill)" stroke="rgba(255,157,66,0.65)" stroke-width="2.5"/>
-
-        <!-- SOM Core Pulse & Ring -->
-        <circle class="som-pulse" cx="290" cy="290" r="96" fill="none" stroke="#E85D26" stroke-width="3"/>
-        <circle cx="290" cy="290" r="96" fill="url(#somFill)" stroke="#E85D26" stroke-width="3"/>
-
-        <!-- Labels -->
-        <text x="290" y="66" fill="#00D2FF" font-family="Sora,sans-serif" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="2.5">TAM · INDIA 2W</text>
-        <text x="290" y="96" fill="#ffffff" font-family="Sora,sans-serif" font-weight="800" font-size="28" text-anchor="middle">$29.4B</text>
-
-        <text x="290" y="152" fill="#ff9d42" font-family="Sora,sans-serif" font-weight="700" font-size="15" text-anchor="middle" letter-spacing="2">SAM · CONNECTED</text>
-        <text x="290" y="180" fill="#ffffff" font-family="Sora,sans-serif" font-weight="800" font-size="25" text-anchor="middle">$570M</text>
-
-        <text x="290" y="272" fill="#ffd8c2" font-family="Sora,sans-serif" font-weight="700" font-size="15" text-anchor="middle" letter-spacing="1.8">SOM · YR 1</text>
-        <text x="290" y="304" fill="#ffffff" font-family="Sora,sans-serif" font-weight="800" font-size="26" text-anchor="middle">100K</text>
-        <text x="290" y="328" fill="#ffb899" font-family="Inter,sans-serif" font-weight="600" font-size="15" text-anchor="middle">Active Riders</text>
-      </svg>
+  <div class="stats-grid">
+    <!-- TAM -->
+    <div class="stat-card">
+      <div>
+        <div class="tier-row">
+          <span class="tier-badge">TAM</span>
+          <span class="src-pill">SIAM · IMARC · Marqstats</span>
+        </div>
+        <div class="big-num">$26.7–29.4B</div>
+        <div class="sub-num">India 2-Wheeler Market</div>
+        <div class="divider"></div>
+        <h3>World's Largest Two-Wheeler Base</h3>
+        <p><b>26.69M+ units/year</b> (SIAM FY 2025–26 domestic + exports), backed by a global connected motorcycle sector expanding at <span class="hl-purple">30.3% CAGR</span> (MarketsandMarkets).</p>
+      </div>
     </div>
 
-    <!-- Right: 3 Structured Market Cards -->
-    <div class="cards">
-      <div class="card tam">
-        <div class="metric-col">
-          <span class="tier-tag">TAM</span>
-          <div class="big-num">$26.7–29.4B</div>
-          <div class="sub-num">India 2-Wheeler Market</div>
+    <!-- SAM -->
+    <div class="stat-card purple-card">
+      <div>
+        <div class="tier-row">
+          <span class="tier-badge">SAM</span>
+          <span class="src-pill">Mordor Intelligence</span>
         </div>
-        <div>
-          <div class="detail-top">
-            <h3>World's Largest Two-Wheeler Base</h3>
-            <span class="src-pill">SIAM · IMARC · Marqstats</span>
-          </div>
-          <p><b>26.69M+ units/year</b> (SIAM FY 2025–26 domestic + exports), backed by a global connected motorcycle sector expanding at <span class="hl-cy">30.3% CAGR</span> (MarketsandMarkets).</p>
-        </div>
+        <div class="big-num">$570M → $2.28B</div>
+        <div class="sub-num">2026 to 2031 Forecast</div>
+        <div class="divider"></div>
+        <h3>Connected Riding Software &amp; Safety</h3>
+        <p>Connected motorcycle software, navigation, telematics, and emergency safety services scaling rapidly at <span class="hl-lime">32.01% CAGR</span> through 2031.</p>
       </div>
+    </div>
 
-      <div class="card sam">
-        <div class="metric-col">
-          <span class="tier-tag">SAM</span>
-          <div class="big-num">$570M → $2.28B</div>
-          <div class="sub-num">2026 to 2031 Forecast</div>
+    <!-- SOM -->
+    <div class="stat-card black-card">
+      <div>
+        <div class="tier-row">
+          <span class="tier-badge">SOM · YEAR 1</span>
+          <span class="src-pill">Campus &amp; Weekend Clubs</span>
         </div>
-        <div>
-          <div class="detail-top">
-            <h3>Connected Riding Software &amp; Safety</h3>
-            <span class="src-pill">Mordor Intelligence</span>
-          </div>
-          <p>Connected motorcycle software, navigation, telematics, and emergency safety services scaling rapidly at <span class="hl-am">32.01% CAGR</span> through 2031.</p>
-        </div>
+        <div class="big-num">50K – 100K</div>
+        <div class="sub-num">Active Club Riders</div>
+        <div class="divider"></div>
+        <h3>Tier-1 &amp; Tier-2 Riding Communities</h3>
+        <p>Bottom-up rollout across college and weekend riding clubs converting <b>10–15%</b> to <span class="hl-orange">Cruizr Pro (₹1,499/yr)</span>.</p>
       </div>
-
-      <div class="card som">
-        <div class="metric-col">
-          <span class="tier-tag">SOM · Year 1</span>
-          <div class="big-num">50K – 100K</div>
-          <div class="sub-num">Active Club Riders</div>
-        </div>
-        <div>
-          <div class="detail-top">
-            <h3>Tier-1 &amp; Tier-2 Riding Communities</h3>
-            <span class="src-pill">Campus &amp; Weekend Clubs</span>
-          </div>
-          <p>Bottom-up rollout across college and weekend riding clubs converting <b>10–15%</b> to <span class="hl-or">Cruizr Pro (₹1,499/yr)</span>.</p>
-          <div class="arr-strip">
-            <span>Year-1 ARR Potential:</span>
-            <strong>₹1.5 Cr – ₹2.25 Cr</strong>
-          </div>
-        </div>
+      <div class="arr-strip">
+        <span>Year-1 ARR Potential:</span>
+        <strong>₹1.5 Cr – ₹2.25 Cr</strong>
       </div>
     </div>
   </div>

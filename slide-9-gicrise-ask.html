@@ -1,584 +1,609 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>CRUIZR – Support Required from GICRISE</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --mute: #9ba3b0;
-  --or: #E85D26;
-  --am: #ff9d42;
-  --cy: #00D2FF;
-  --gr: #22c55e;
-  --pu: #a78bfa;
-  --sl: #94a3b8;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #07090c; overflow: hidden; }
-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
-}
+  <meta charset="UTF-8">
+  <title>CRUIZR – Support Required from GICRISE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --offwhite: #F4F4F5;
+      --black: #111111;
+      --purple: #6222E6;
+      --orange: #F24E1E;
+      --lime: #B4F000;
+    }
 
-#stage {
-  width: 1920px;
-  height: 1080px;
-  flex: none;
-  transform-origin: center;
-  position: relative;
-  padding: 54px 104px 44px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background:
-    radial-gradient(880px 520px at 8% -8%, rgba(232, 93, 38, 0.15), transparent 65%),
-    radial-gradient(760px 460px at 94% 106%, rgba(34, 197, 94, 0.14), transparent 62%),
-    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
-  overflow: hidden;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Subtle engineering grid */
-#stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
-  pointer-events: none;
-}
+    html,
+    body {
+      height: 100%;
+      background: #111111;
+      overflow: hidden;
+    }
 
-/* Top bar */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  z-index: 2;
-}
-.eye-wrap {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--am);
-  box-shadow: 0 0 14px var(--am);
-}
-.eye {
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 4.5px;
-  color: var(--am);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  color: #7d8696;
-}
-.brand strong { color: var(--text); }
-.brand .sep { width: 1px; height: 20px; background: var(--line); }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--black);
+    }
 
-/* Hero header */
-.hero {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
-}
-h1 {
-  font: 800 66px/1.08 'Sora', sans-serif;
-  letter-spacing: -1.5px;
-  margin-bottom: 10px;
-}
-h1 span {
-  background: linear-gradient(90deg, #4ade80 0%, #5eead4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.sub {
-  font-size: 25px;
-  font-weight: 400;
-  color: var(--mute);
-}
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      flex: none;
+      transform-origin: center;
+      position: relative;
+      padding: 46px 80px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--orange);
+      overflow: hidden;
+    }
 
-/* Total Ask Pill */
-.ask-box {
-  flex: none;
-  background: linear-gradient(135deg, #E85D26 0%, #ff8a3d 100%);
-  border: 1px solid rgba(255, 210, 170, 0.45);
-  border-radius: 20px;
-  padding: 18px 34px;
-  text-align: right;
-  box-shadow: 0 18px 42px rgba(232, 93, 38, 0.34);
-}
-.ask-label {
-  font: 700 14px 'Sora', sans-serif;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
-  margin-bottom: 4px;
-}
-.ask-val {
-  font: 800 42px/1.05 'Sora', sans-serif;
-  color: #ffffff;
-  letter-spacing: -1px;
-}
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-/* Main 2-Column Layout */
-.layout {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1.28fr 0.72fr;
-  gap: 28px;
-  align-items: stretch;
-}
+    .eye-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--black);
+      color: var(--white);
+      font: 800 16px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
 
-/* Left: Fund Allocation Card */
-.alloc-card {
-  background: linear-gradient(180deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.98) 100%);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--or);
-  border-radius: 26px;
-  padding: 30px 34px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font: 800 18px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 2.5px;
+      color: var(--white);
+    }
 
-.alloc-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-.alloc-head h2 {
-  font: 700 24px 'Sora', sans-serif;
-  color: #ffffff;
-}
-.alloc-head span {
-  font: 600 16px 'Inter', sans-serif;
-  color: #9ba3b0;
-}
+    .brand .num {
+      background: var(--black);
+      color: var(--lime);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
 
-/* Stacked 100% Summary Bar */
-.stacked-bar {
-  display: flex;
-  height: 14px;
-  border-radius: 99px;
-  overflow: hidden;
-  gap: 3px;
-  margin-bottom: 26px;
-  background: rgba(255, 255, 255, 0.04);
-}
-.seg { height: 100%; border-radius: 3px; }
-.s1 { width: 30%; background: var(--or); }
-.s2 { width: 25%; background: var(--cy); }
-.s3 { width: 15%; background: var(--am); }
-.s4 { width: 15%; background: var(--gr); }
-.s5 { width: 10%; background: var(--pu); }
-.s6 { width: 5%;  background: var(--sl); }
+    /* Hero header */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+    }
 
-/* 6 Allocation Rows */
-.alloc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.alloc-item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.alloc-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-.alloc-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.swatch {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  flex: none;
-}
-.alloc-name {
-  font: 600 21px 'Inter', sans-serif;
-  color: #f1f5f9;
-}
-.alloc-note {
-  font-size: 17px;
-  font-weight: 400;
-  color: #8b94a3;
-  margin-left: 6px;
-}
-.alloc-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: none;
-}
-.alloc-amt {
-  font: 800 22px 'Sora', sans-serif;
-  color: #ffffff;
-}
-.alloc-pct {
-  font: 700 15px 'Sora', sans-serif;
-  padding: 4px 11px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
-  min-width: 58px;
-  text-align: center;
-}
+    h1 {
+      font: 400 84px/1 'Anton', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
 
-.bar-bg {
-  width: 100%;
-  height: 9px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 99px;
-  overflow: hidden;
-}
-.bar-fill {
-  height: 100%;
-  border-radius: 99px;
-}
+    .sticker-badge {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--black);
+      padding: 4px 18px;
+      border-radius: 12px;
+      transform: rotate(-2deg);
+      border: 3px solid var(--black);
+      box-shadow: 5px 5px 0px var(--black);
+    }
 
-/* Right Column: Ecosystem Support + Sign-off */
-.right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
+    .sub {
+      font-size: 24px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+    }
 
-.support-card {
-  flex: 1;
-  background: linear-gradient(180deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.98) 100%);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--gr);
-  border-radius: 26px;
-  padding: 30px 32px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
-}
-.support-card h3 {
-  font: 700 26px 'Sora', sans-serif;
-  color: #4ade80;
-  margin-bottom: 22px;
-}
-.sup-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.sup-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-.sup-ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  display: grid;
-  place-items: center;
-  flex: none;
-  margin-top: 2px;
-}
-.sup-item strong {
-  display: block;
-  font: 700 20px 'Sora', sans-serif;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
-.sup-item p {
-  font-size: 18px;
-  line-height: 1.45;
-  color: var(--mute);
-}
+    /* Total Ask Pill */
+    .ask-box {
+      flex: none;
+      background: var(--purple);
+      border: 3px solid var(--black);
+      border-radius: 22px;
+      padding: 16px 34px;
+      text-align: right;
+      transform: rotate(1.5deg);
+      box-shadow: 7px 7px 0px var(--black);
+    }
 
-/* Closing / Thank You Card */
-.thank-card {
-  background: linear-gradient(135deg, rgba(232, 93, 38, 0.18) 0%, rgba(22, 27, 36, 0.96) 55%, rgba(0, 210, 255, 0.12) 100%);
-  border: 1.5px solid rgba(232, 93, 38, 0.45);
-  border-radius: 24px;
-  padding: 26px 30px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
-}
-.qa-pill {
-  display: inline-block;
-  font: 700 13px 'Sora', sans-serif;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: rgba(232, 93, 38, 0.22);
-  color: #ff9d42;
-  border: 1px solid rgba(232, 93, 38, 0.45);
-  margin-bottom: 12px;
-}
-.thank-card h4 {
-  font: 800 28px/1.2 'Sora', sans-serif;
-  color: #ffffff;
-  margin-bottom: 8px;
-}
-.tagline {
-  font-size: 19px;
-  color: #cbd5e1;
-  margin-bottom: 16px;
-}
-.founder-line {
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 18px;
-  color: #e2e8f0;
-}
-.founder-line strong {
-  font-family: 'Sora', sans-serif;
-  color: #ffffff;
-}
+    .ask-label {
+      font: 800 14px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 4px;
+    }
 
-/* Footer */
-.foot {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 17px;
-  color: #636c7a;
-}
-.foot-tag {
-  color: #8b94a3;
-  font-weight: 500;
-}
-</style>
+    .ask-val {
+      font: 400 54px/1 'Anton', sans-serif;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    /* Main 2-Column Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* Left: Fund Allocation Card */
+    .alloc-card {
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 28px;
+      padding: 28px 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 8px 8px 0px var(--black);
+    }
+
+    .alloc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .alloc-head h2 {
+      font: 400 32px/1 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--black);
+    }
+
+    .alloc-head span {
+      font: 700 16px 'Plus Jakarta Sans', sans-serif;
+      color: #4B5563;
+    }
+
+    /* Stacked 100% Summary Bar */
+    .stacked-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 99px;
+      overflow: hidden;
+      gap: 3px;
+      margin-bottom: 22px;
+      border: 2px solid var(--black);
+      background: var(--offwhite);
+    }
+
+    .seg { height: 100%; }
+    .s1 { width: 30%; background: var(--orange); }
+    .s2 { width: 25%; background: var(--purple); }
+    .s3 { width: 15%; background: var(--lime); }
+    .s4 { width: 15%; background: #111111; }
+    .s5 { width: 10%; background: #6B7280; }
+    .s6 { width: 5%;  background: #D1D5DB; }
+
+    /* 6 Allocation Rows */
+    .alloc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .alloc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .alloc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      border: 1.5px solid var(--black);
+      flex: none;
+    }
+
+    .alloc-name {
+      font: 700 20px 'Plus Jakarta Sans', sans-serif;
+      color: var(--black);
+    }
+
+    .alloc-note {
+      font-size: 16px;
+      font-weight: 500;
+      color: #6B7280;
+      margin-left: 6px;
+    }
+
+    .alloc-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+    }
+
+    .alloc-amt {
+      font: 800 21px 'Plus Jakarta Sans', sans-serif;
+      color: var(--black);
+    }
+
+    .alloc-pct {
+      font: 800 15px 'Plus Jakarta Sans', sans-serif;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--offwhite);
+      border: 2px solid var(--black);
+      color: var(--black);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--offwhite);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1.5px solid var(--black);
+    }
+
+    .bar-fill {
+      height: 100%;
+    }
+
+    /* Right Column: Ecosystem Support + Sign-off */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .support-card {
+      flex: 1;
+      background: var(--offwhite);
+      border: 3px solid var(--black);
+      border-radius: 28px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 8px 0px var(--black);
+    }
+
+    .support-card h3 {
+      font: 400 32px/1 'Anton', sans-serif;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .sup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sup-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .sup-ic {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--lime);
+      border: 2.5px solid var(--black);
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-top: 2px;
+    }
+
+    .sup-item strong {
+      display: block;
+      font: 800 19px 'Plus Jakarta Sans', sans-serif;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+
+    .sup-item p {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #4B5563;
+    }
+
+    /* Closing / Thank You Card */
+    .thank-card {
+      background: var(--black);
+      color: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 26px;
+      padding: 24px 28px;
+      box-shadow: 8px 8px 0px var(--purple);
+    }
+
+    .qa-pill {
+      display: inline-block;
+      font: 800 13px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 8px;
+      background: var(--lime);
+      color: var(--black);
+      transform: rotate(-1.5deg);
+      margin-bottom: 10px;
+    }
+
+    .thank-card h4 {
+      font: 400 36px/1.1 'Anton', sans-serif;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 18px;
+      font-weight: 600;
+      color: #D1D5DB;
+      margin-bottom: 14px;
+    }
+
+    .founder-line {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      color: #E5E7EB;
+    }
+
+    .founder-line strong {
+      font-weight: 800;
+      color: var(--lime);
+    }
+
+    /* Footer */
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+    }
+  </style>
 </head>
+
 <body>
-<div id="stage">
-  <div class="topbar">
-    <div class="eye-wrap">
-      <span class="dot"></span>
-      <div class="eye">SUPPORT REQUIRED FROM GICRISE</div>
+  <div id="stage">
+    <div class="topbar">
+      <div class="eye-pill">SUPPORT REQUIRED FROM GICRISE</div>
+      <div class="brand">
+        <span>CRUIZR</span>
+        <span class="num">10</span>
+      </div>
     </div>
-    <div class="brand">
-      <strong>CRUIZR</strong>
-      <span class="sep"></span>
-      <span>10</span>
-    </div>
-  </div>
 
-  <div class="hero">
-    <div>
-      <h1>Grant Ask &amp; <span>Fund Allocation</span></h1>
-      <p class="sub">Fueling iOS launch, Delhi → Pan-India club onboarding, and scalable real-time voice infrastructure.</p>
-    </div>
-    <div class="ask-box">
-      <div class="ask-label">Total Grant Ask</div>
-      <div class="ask-val">₹10,00,000</div>
-    </div>
-  </div>
-
-  <div class="layout">
-    <!-- Left: Fund Allocation -->
-    <div class="alloc-card">
+    <div class="hero">
       <div>
-        <div class="alloc-head">
-          <h2>Capital Deployment Breakdown</h2>
-          <span>100% allocated to product, growth &amp; infra</span>
+        <h1>GRANT ASK &amp; <span class="sticker-badge">FUND ALLOCATION</span></h1>
+        <p class="sub">Fueling iOS launch, Delhi → Pan-India club onboarding, and scalable real-time voice infrastructure.</p>
+      </div>
+      <div class="ask-box">
+        <div class="ask-label">Total Grant Ask</div>
+        <div class="ask-val">₹10,00,000</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Left: Fund Allocation -->
+      <div class="alloc-card">
+        <div>
+          <div class="alloc-head">
+            <h2>Capital Deployment Breakdown</h2>
+            <span>100% allocated to product, growth &amp; infra</span>
+          </div>
+
+          <!-- 100% Stacked Summary Bar -->
+          <div class="stacked-bar" aria-hidden="true">
+            <div class="seg s1"></div>
+            <div class="seg s2"></div>
+            <div class="seg s3"></div>
+            <div class="seg s4"></div>
+            <div class="seg s5"></div>
+            <div class="seg s6"></div>
+          </div>
         </div>
 
-        <!-- 100% Stacked Summary Bar -->
-        <div class="stacked-bar" aria-hidden="true">
-          <div class="seg s1"></div>
-          <div class="seg s2"></div>
-          <div class="seg s3"></div>
-          <div class="seg s4"></div>
-          <div class="seg s5"></div>
-          <div class="seg s6"></div>
+        <div class="alloc-list">
+          <div class="alloc-item">
+            <div class="alloc-top">
+              <div class="alloc-left">
+                <span class="swatch" style="background:var(--orange)"></span>
+                <span class="alloc-name">Marketing &amp; Club Onboarding<span class="alloc-note">(Delhi → Pan-India, Events, Free Passes)</span></span>
+              </div>
+              <div class="alloc-right">
+                <span class="alloc-amt">₹3,00,000</span>
+                <span class="alloc-pct">30%</span>
+              </div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:30%; background:var(--orange)"></div></div>
+          </div>
+
+          <div class="alloc-item">
+            <div class="alloc-top">
+              <div class="alloc-left">
+                <span class="swatch" style="background:var(--purple)"></span>
+                <span class="alloc-name">iOS App Development<span class="alloc-note">(Mac Hardware + ₹10K/yr Apple Fee)</span></span>
+              </div>
+              <div class="alloc-right">
+                <span class="alloc-amt">₹2,50,000</span>
+                <span class="alloc-pct">25%</span>
+              </div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:25%; background:var(--purple)"></div></div>
+          </div>
+
+          <div class="alloc-item">
+            <div class="alloc-top">
+              <div class="alloc-left">
+                <span class="swatch" style="background:var(--lime)"></span>
+                <span class="alloc-name">Agora Intercom Bills<span class="alloc-note">(Per-minute scaling as clubs grow)</span></span>
+              </div>
+              <div class="alloc-right">
+                <span class="alloc-amt">₹1,50,000</span>
+                <span class="alloc-pct">15%</span>
+              </div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:15%; background:var(--lime)"></div></div>
+          </div>
+
+          <div class="alloc-item">
+            <div class="alloc-top">
+              <div class="alloc-left">
+                <span class="swatch" style="background:#111111"></span>
+                <span class="alloc-name">Google Maps &amp; Cloud API Bills<span class="alloc-note">(Live radar &amp; telemetry)</span></span>
+              </div>
+              <div class="alloc-right">
+                <span class="alloc-amt">₹1,50,000</span>
+                <span class="alloc-pct">15%</span>
+              </div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:15%; background:#111111"></div></div>
+          </div>
+
+          <div class="alloc-item">
+            <div class="alloc-top">
+              <div class="alloc-left">
+                <span class="swatch" style="background:#6B7280"></span>
+                <span class="alloc-name">Registration, Legal &amp; Buffer<span class="alloc-note">(Entity, IP &amp; compliance)</span></span>
+              </div>
+              <div class="alloc-right">
+                <span class="alloc-amt">₹1,00,000</span>
+                <span class="alloc-pct">10%</span>
+              </div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:10%; background:#6B7280"></div></div>
+          </div>
+
+          <div class="alloc-item">
+            <div class="alloc-top">
+              <div class="alloc-left">
+                <span class="swatch" style="background:#D1D5DB"></span>
+                <span class="alloc-name">Server &amp; Tools<span class="alloc-note">(AWS post-credits, domains, dev software)</span></span>
+              </div>
+              <div class="alloc-right">
+                <span class="alloc-amt">₹50,000</span>
+                <span class="alloc-pct">5%</span>
+              </div>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:5%; background:#D1D5DB"></div></div>
+          </div>
         </div>
       </div>
 
-      <div class="alloc-list">
-        <div class="alloc-item">
-          <div class="alloc-top">
-            <div class="alloc-left">
-              <span class="swatch" style="background:var(--or)"></span>
-              <span class="alloc-name">Marketing &amp; Club Onboarding<span class="alloc-note">(Delhi → Pan-India, Events, Free Passes)</span></span>
+      <!-- Right: Ecosystem Support + Sign-off -->
+      <div class="right-col">
+        <div class="support-card">
+          <h3>Ecosystem Support</h3>
+          <div class="sup-list">
+            <div class="sup-item">
+              <div class="sup-ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </div>
+              <div>
+                <strong>Mentorship</strong>
+                <p>Guidance from automotive &amp; SaaS mentors for GTM and OEM partnerships.</p>
+              </div>
             </div>
-            <div class="alloc-right">
-              <span class="alloc-amt">₹3,00,000</span>
-              <span class="alloc-pct">30%</span>
+
+            <div class="sup-item">
+              <div class="sup-ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <strong>Incubation &amp; Legal</strong>
+                <p>Workspace access, company registration, and IP protection support.</p>
+              </div>
+            </div>
+
+            <div class="sup-item">
+              <div class="sup-ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <strong>Campus &amp; City Pilot</strong>
+                <p>Support for college &amp; Delhi riding club safety drives and launch events.</p>
+              </div>
             </div>
           </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:30%; background:var(--or)"></div></div>
         </div>
 
-        <div class="alloc-item">
-          <div class="alloc-top">
-            <div class="alloc-left">
-              <span class="swatch" style="background:var(--cy)"></span>
-              <span class="alloc-name">iOS App Development<span class="alloc-note">(Mac Hardware + ₹10K/yr Apple Fee)</span></span>
-            </div>
-            <div class="alloc-right">
-              <span class="alloc-amt">₹2,50,000</span>
-              <span class="alloc-pct">25%</span>
-            </div>
+        <div class="thank-card">
+          <span class="qa-pill">Thank You · Open for Q&amp;A</span>
+          <h4>CRUIZR</h4>
+          <p class="tagline">Ride Together. Stay Connected. Even Off-Grid.</p>
+          <div class="founder-line">
+            <strong>Abhishek</strong>
+            <span>Solo Founder · Java Full-Stack Dev</span>
           </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:25%; background:var(--cy)"></div></div>
-        </div>
-
-        <div class="alloc-item">
-          <div class="alloc-top">
-            <div class="alloc-left">
-              <span class="swatch" style="background:var(--am)"></span>
-              <span class="alloc-name">Agora Intercom Bills<span class="alloc-note">(Per-minute scaling as clubs grow)</span></span>
-            </div>
-            <div class="alloc-right">
-              <span class="alloc-amt">₹1,50,000</span>
-              <span class="alloc-pct">15%</span>
-            </div>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:15%; background:var(--am)"></div></div>
-        </div>
-
-        <div class="alloc-item">
-          <div class="alloc-top">
-            <div class="alloc-left">
-              <span class="swatch" style="background:var(--gr)"></span>
-              <span class="alloc-name">Google Maps &amp; Cloud API Bills<span class="alloc-note">(Live radar &amp; telemetry)</span></span>
-            </div>
-            <div class="alloc-right">
-              <span class="alloc-amt">₹1,50,000</span>
-              <span class="alloc-pct">15%</span>
-            </div>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:15%; background:var(--gr)"></div></div>
-        </div>
-
-        <div class="alloc-item">
-          <div class="alloc-top">
-            <div class="alloc-left">
-              <span class="swatch" style="background:var(--pu)"></span>
-              <span class="alloc-name">Registration, Legal &amp; Buffer<span class="alloc-note">(Entity, IP &amp; compliance)</span></span>
-            </div>
-            <div class="alloc-right">
-              <span class="alloc-amt">₹1,00,000</span>
-              <span class="alloc-pct">10%</span>
-            </div>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:10%; background:var(--pu)"></div></div>
-        </div>
-
-        <div class="alloc-item">
-          <div class="alloc-top">
-            <div class="alloc-left">
-              <span class="swatch" style="background:var(--sl)"></span>
-              <span class="alloc-name">Server &amp; Tools<span class="alloc-note">(AWS post-credits, domains, dev software)</span></span>
-            </div>
-            <div class="alloc-right">
-              <span class="alloc-amt">₹50,000</span>
-              <span class="alloc-pct">5%</span>
-            </div>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:5%; background:var(--sl)"></div></div>
         </div>
       </div>
     </div>
 
-    <!-- Right: Ecosystem Support + Sign-off -->
-    <div class="right-col">
-      <div class="support-card">
-        <h3>Ecosystem Support</h3>
-        <div class="sup-list">
-          <div class="sup-item">
-            <div class="sup-ic">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </div>
-            <div>
-              <strong>Mentorship</strong>
-              <p>Guidance from automotive &amp; SaaS mentors for GTM and OEM partnerships.</p>
-            </div>
-          </div>
-
-          <div class="sup-item">
-            <div class="sup-ic">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div>
-              <strong>Incubation &amp; Legal</strong>
-              <p>Workspace access, company registration, and IP protection support.</p>
-            </div>
-          </div>
-
-          <div class="sup-item">
-            <div class="sup-ic">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div>
-              <strong>Campus &amp; City Pilot</strong>
-              <p>Support for college &amp; Delhi riding club safety drives and launch events.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="thank-card">
-        <span class="qa-pill">Thank You · Open for Q&amp;A</span>
-        <h4>CRUIZR</h4>
-        <p class="tagline">Ride Together. Stay Connected. Even Off-Grid.</p>
-        <div class="founder-line">
-          <strong>Abhishek</strong>
-          <span>Solo Founder · Java Full-Stack Dev</span>
-        </div>
-      </div>
+    <div class="foot">
+      <span>Grant Proposal for GICRISE · Total Ask: ₹10,00,000 (100% allocated)</span>
+      <span>CRUIZR · Investor Deck</span>
     </div>
   </div>
-
-  <div class="foot">
-    <span>Grant Proposal for GICRISE · Total Ask: ₹10,00,000 (100% allocated)</span>
-    <span class="foot-tag">CRUIZR · Investor Deck</span>
-  </div>
-</div>
-<script>
-function fit() {
-  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
-  document.getElementById('stage').style.transform = 'scale(' + s + ')';
-}
-addEventListener('resize', fit);
-fit();
-</script>
+  <script>
+    function fit() {
+      var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+      document.getElementById('stage').style.transform = 'scale(' + s + ')';
+    }
+    addEventListener('resize', fit);
+    fit();
+  </script>
 </body>
+
 </html>

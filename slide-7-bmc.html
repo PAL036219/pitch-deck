@@ -4,29 +4,24 @@
 <meta charset="UTF-8">
 <title>CRUIZR – Business Model Canvas (BMC)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --mute: #9ba3b0;
-  --or: #E85D26;
-  --am: #ff9d42;
-  --cy: #00D2FF;
-  --gr: #22c55e;
-  --red: #ef4444;
+  --purple: #6222E6;
+  --deep: #3C1099;
+  --ink: #111111;
+  --orange: #F24E1E;
+  --lime: #B4F000;
+  --white: #FFFFFF;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #07090c; overflow: hidden; }
+html, body { height: 100%; background: #111111; overflow: hidden; }
 body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--white);
 }
 
 #stage {
@@ -35,109 +30,98 @@ body {
   flex: none;
   transform-origin: center;
   position: relative;
-  padding: 50px 96px 42px;
+  padding: 44px 88px 38px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background:
-    radial-gradient(880px 520px at 50% 42%, rgba(232, 93, 38, 0.11), transparent 62%),
-    radial-gradient(760px 460px at 94% 106%, rgba(0, 210, 255, 0.10), transparent 60%),
-    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  background: var(--purple);
   overflow: hidden;
 }
 
-/* Subtle engineering grid */
-#stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
-  pointer-events: none;
-}
-
-/* Top bar */
+/* Topbar */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 2;
 }
-.eye-wrap {
-  display: flex;
+.eye-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font: 800 14px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
 }
-.dot {
-  width: 10px;
-  height: 10px;
+.eye-dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--am);
-  box-shadow: 0 0 14px var(--am);
-}
-.eye {
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 4.5px;
-  color: var(--am);
+  background: var(--lime);
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  color: #7d8696;
+  gap: 16px;
+  font: 800 18px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 2px;
+  color: #FFFFFF;
 }
-.brand strong { color: var(--text); }
-.brand .sep { width: 1px; height: 20px; background: var(--line); }
+.brand .sep { width: 2px; height: 18px; background: rgba(255,255,255,0.3); }
+.brand .num {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 4px 12px;
+  border-radius: 8px;
+}
 
-/* Hero header */
+/* Hero */
 .hero {
-  position: relative;
-  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
 }
 h1 {
-  font: 800 58px/1.08 'Sora', sans-serif;
-  letter-spacing: -1.4px;
+  font-family: 'Anton', sans-serif;
+  font-size: 66px;
+  line-height: 0.98;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #FFFFFF;
 }
-h1 span {
-  background: linear-gradient(90deg, #00D2FF 0%, #5eead4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.sticker {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--ink);
+  transform: rotate(-2deg);
+  margin-left: 8px;
 }
 .sub {
-  font-size: 22px;
-  color: var(--mute);
-  font-weight: 400;
+  font-size: 20px;
+  font-weight: 600;
+  color: #E9D5FF;
 }
 
 /* 9-Block BMC Grid */
 .bmc-grid {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr 1.15fr 1fr 1fr;
-  grid-template-rows: 262px 262px 196px;
-  gap: 18px;
+  grid-template-rows: 266px 266px 196px;
+  gap: 16px;
 }
 
 .box {
-  position: relative;
-  background: linear-gradient(180deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.97) 100%);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px 24px;
+  background: var(--deep);
+  border-radius: 24px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
   overflow: hidden;
 }
 
@@ -146,59 +130,45 @@ h1 span {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.14);
 }
-.head-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.ic {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: rgba(255, 157, 66, 0.12);
-  border: 1px solid rgba(255, 157, 66, 0.25);
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
 .box h4 {
-  font: 700 17px 'Sora', sans-serif;
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--am);
+  color: var(--lime);
 }
 
 .box ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 }
 .box li {
   position: relative;
   padding-left: 18px;
-  font-size: 18.5px;
-  line-height: 1.38;
-  color: #cbd5e1;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.36;
+  color: #F3E8FF;
 }
 .box li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 9px;
+  top: 8px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #64748b;
+  background: var(--lime);
 }
 .box li strong {
-  color: #ffffff;
-  font-weight: 600;
+  color: #FFFFFF;
+  font-weight: 800;
 }
 
 /* Grid Placement */
@@ -212,123 +182,103 @@ h1 span {
 .cost { grid-row: 3;     grid-column: 1 / 3; }
 .rev  { grid-row: 3;     grid-column: 3 / 6; }
 
-/* Center Value Proposition Spotlight */
+/* Center Value Proposition Highlight Card */
 .vp {
-  background: linear-gradient(180deg, rgba(232, 93, 38, 0.18) 0%, rgba(22, 26, 34, 0.98) 55%);
-  border: 1.5px solid rgba(232, 93, 38, 0.58);
-  box-shadow: 0 20px 48px rgba(232, 93, 38, 0.16);
+  background: var(--orange);
+  color: #FFFFFF;
 }
-.vp::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--or), #ff9d42);
+.vp .box-head {
+  border-bottom-color: rgba(255, 255, 255, 0.25);
 }
-.vp .ic {
-  background: rgba(232, 93, 38, 0.22);
-  border-color: rgba(232, 93, 38, 0.5);
-}
-.vp h4 { color: #ff8a5b; }
+.vp h4 { color: #FFFFFF; }
 .vp-pill {
-  font: 700 11px 'Sora', sans-serif;
-  letter-spacing: 1.4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 99px;
-  background: var(--or);
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--lime);
 }
-.vp ul { gap: 16px; }
-.vp li { font-size: 19.5px; color: #f1f5f9; }
-.vp li::before { background: var(--or); box-shadow: 0 0 8px var(--or); }
-
-/* Right-side Customer blocks subtle cyan tint */
-.cr .ic, .ch .ic, .cs .ic {
-  background: rgba(0, 210, 255, 0.12);
-  border-color: rgba(0, 210, 255, 0.28);
-}
-.cr h4, .ch h4, .cs h4 { color: var(--cy); }
-.cr li::before, .ch li::before, .cs li::before { background: var(--cy); }
+.vp ul { gap: 14px; }
+.vp li { font-size: 18.5px; color: #FFF7ED; }
+.vp li::before { background: #FFFFFF; }
 
 /* Bottom Cost Structure */
 .cost {
-  border-top: 4px solid var(--red);
-  background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, rgba(18, 22, 29, 0.97) 55%);
+  background: var(--ink);
 }
-.cost .ic {
-  background: rgba(239, 68, 68, 0.14);
-  border-color: rgba(239, 68, 68, 0.35);
-}
-.cost h4 { color: #f87171; }
-.cost li::before { background: var(--red); }
+.cost h4 { color: var(--orange); }
+.cost li { color: #E4E4E7; }
+.cost li::before { background: var(--orange); }
 
 /* Bottom Revenue Streams */
 .rev {
-  border-top: 4px solid var(--gr);
-  background: linear-gradient(180deg, rgba(34, 197, 94, 0.09) 0%, rgba(18, 22, 29, 0.97) 55%);
+  background: var(--lime);
+  color: var(--ink);
 }
-.rev .ic {
-  background: rgba(34, 197, 94, 0.14);
-  border-color: rgba(34, 197, 94, 0.35);
+.rev .box-head {
+  border-bottom-color: rgba(17, 17, 17, 0.16);
 }
-.rev h4 { color: #4ade80; }
+.rev h4 { color: var(--ink); }
 .rev-cols {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 14px;
   flex: 1;
 }
 .rev-item {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(74, 222, 128, 0.2);
-  border-radius: 14px;
-  padding: 13px 16px;
+  background: var(--ink);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 16px;
 }
 .rev-item strong {
   display: block;
-  font: 700 17px 'Sora', sans-serif;
-  color: #4ade80;
-  margin-bottom: 5px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--lime);
+  margin-bottom: 4px;
 }
 .rev-item span {
-  font-size: 16.5px;
-  line-height: 1.38;
-  color: #dbe3ee;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #E4E4E7;
 }
 
 /* Footer */
 .foot {
-  position: relative;
-  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 17px;
-  color: #636c7a;
+  font-size: 15px;
+  font-weight: 600;
+  color: #E9D5FF;
 }
 .foot-tag {
-  color: #8b94a3;
-  font-weight: 500;
+  color: #FFFFFF;
+  font-weight: 800;
 }
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="topbar">
-    <div class="eye-wrap">
-      <span class="dot"></span>
-      <div class="eye">BUSINESS MODEL CANVAS</div>
+    <div class="eye-pill">
+      <span class="eye-dot"></span>
+      <span>Business Model Canvas</span>
     </div>
     <div class="brand">
-      <strong>CRUIZR</strong>
+      <span>CRUIZR</span>
       <span class="sep"></span>
-      <span>08</span>
+      <span class="num">08</span>
     </div>
   </div>
 
   <div class="hero">
-    <h1>CRUIZR <span>9-Block Architecture</span></h1>
+    <h1>CRUIZR <span class="sticker">9-Block Architecture</span></h1>
     <p class="sub">Asset-light software economics powering community-led distribution and multi-phase monetization.</p>
   </div>
 
@@ -336,12 +286,7 @@ h1 span {
     <!-- 1. Key Partners -->
     <div class="box kp">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h4>Key Partners</h4>
-        </div>
+        <h4>Key Partners</h4>
       </div>
       <ul>
         <li><strong>42+ Riding Clubs</strong> across Tier-1 &amp; Tier-2 hubs</li>
@@ -354,12 +299,7 @@ h1 span {
     <!-- 2. Key Activities -->
     <div class="box ka">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h4>Key Activities</h4>
-        </div>
+        <h4>Key Activities</h4>
       </div>
       <ul>
         <li><strong>VOX &amp; BLE Mesh</strong> R&amp;D</li>
@@ -371,12 +311,7 @@ h1 span {
     <!-- 3. Key Resources -->
     <div class="box kr">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h4>Key Resources</h4>
-        </div>
+        <h4>Key Resources</h4>
       </div>
       <ul>
         <li>Cruizr Mobile App (Android + iOS)</li>
@@ -388,12 +323,7 @@ h1 span {
     <!-- 4. Value Proposition (Center Highlight) -->
     <div class="box vp">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff8a5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <h4>Value Proposition</h4>
-        </div>
+        <h4>Value Proposition</h4>
         <span class="vp-pill">Core</span>
       </div>
       <ul>
@@ -408,12 +338,7 @@ h1 span {
     <!-- 5. Customer Relationships -->
     <div class="box cr">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <h4>Relationships</h4>
-        </div>
+        <h4>Relationships</h4>
       </div>
       <ul>
         <li>In-App Riding Clubs</li>
@@ -425,12 +350,7 @@ h1 span {
     <!-- 6. Channels -->
     <div class="box ch">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-          </div>
-          <h4>Channels</h4>
-        </div>
+        <h4>Channels</h4>
       </div>
       <ul>
         <li>Google Play Store <strong>(Live)</strong></li>
@@ -442,12 +362,7 @@ h1 span {
     <!-- 7. Customer Segments -->
     <div class="box cs">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          </div>
-          <h4>Customer Segments</h4>
-        </div>
+        <h4>Customer Segments</h4>
       </div>
       <ul>
         <li><strong>Weekend Touring</strong> &amp; highway riders</li>
@@ -460,12 +375,7 @@ h1 span {
     <!-- 8. Cost Structure -->
     <div class="box cost">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <h4>Cost Structure</h4>
-        </div>
+        <h4>Cost Structure</h4>
       </div>
       <ul>
         <li><strong>Infrastructure:</strong> Cloud servers, Google Maps APIs &amp; Agora voice minutes</li>
@@ -476,12 +386,7 @@ h1 span {
     <!-- 9. Revenue Streams -->
     <div class="box rev">
       <div class="box-head">
-        <div class="head-left">
-          <div class="ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          </div>
-          <h4>Revenue Streams</h4>
-        </div>
+        <h4>Revenue Streams</h4>
       </div>
       <div class="rev-cols">
         <div class="rev-item">

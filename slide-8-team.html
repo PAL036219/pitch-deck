@@ -6,19 +6,15 @@
   <title>CRUIZR – Team Strength</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0e1116;
-      --surface: #161b22;
-      --line: rgba(255, 255, 255, 0.08);
-      --text: #f5f3ef;
-      --mute: #9ba3b0;
-      --or: #E85D26;
-      --am: #ff9d42;
-      --cy: #00D2FF;
-      --gr: #22c55e;
+      --white: #FFFFFF;
+      --offwhite: #F4F4F5;
+      --black: #111111;
+      --purple: #6222E6;
+      --orange: #F24E1E;
+      --lime: #B4F000;
     }
 
     * {
@@ -30,7 +26,7 @@
     html,
     body {
       height: 100%;
-      background: #07090c;
+      background: #111111;
       overflow: hidden;
     }
 
@@ -38,8 +34,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--black);
     }
 
     #stage {
@@ -48,28 +44,12 @@
       flex: none;
       transform-origin: center;
       position: relative;
-      padding: 56px 104px 46px;
+      padding: 48px 80px 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background:
-        radial-gradient(880px 520px at 12% -8%, rgba(232, 93, 38, 0.14), transparent 65%),
-        radial-gradient(760px 460px at 92% 106%, rgba(0, 210, 255, 0.12), transparent 62%),
-        linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+      background: var(--white);
       overflow: hidden;
-    }
-
-    /* Subtle engineering grid */
-    #stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 78%);
-      pointer-events: none;
     }
 
     /* Top bar */
@@ -77,53 +57,39 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: relative;
-      z-index: 2;
     }
 
-    .eye-wrap {
-      display: flex;
+    .eye-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--or);
-      box-shadow: 0 0 14px var(--or);
-    }
-
-    .eye {
-      font: 700 20px 'Sora', sans-serif;
-      letter-spacing: 4.5px;
-      color: var(--or);
+      gap: 10px;
+      background: var(--black);
+      color: var(--lime);
+      font: 800 16px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font: 700 20px 'Sora', sans-serif;
-      letter-spacing: 3px;
-      color: #7d8696;
+      gap: 16px;
+      font: 800 18px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 2.5px;
+      color: var(--black);
     }
 
-    .brand strong {
-      color: var(--text);
-    }
-
-    .brand .sep {
-      width: 1px;
-      height: 20px;
-      background: var(--line);
+    .brand .num {
+      background: var(--offwhite);
+      border: 2px solid var(--black);
+      padding: 6px 14px;
+      border-radius: 10px;
     }
 
     /* Hero header */
     .hero {
-      position: relative;
-      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -131,208 +97,182 @@
     }
 
     h1 {
-      font: 800 68px/1.08 'Sora', sans-serif;
-      letter-spacing: -1.5px;
-      margin-bottom: 10px;
+      font: 400 92px/0.95 'Anton', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 12px;
     }
 
     h1 span {
-      background: linear-gradient(90deg, #00D2FF 0%, #5eead4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--purple);
     }
 
     .sub {
-      font-size: 25px;
-      font-weight: 400;
-      color: var(--mute);
+      font-size: 24px;
+      font-weight: 600;
+      color: #4B5563;
+      max-width: 1080px;
     }
 
-    .velocity-pill {
+    .velocity-sticker {
       flex: none;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 24px;
-      border-radius: 16px;
-      background: rgba(232, 93, 38, 0.12);
-      border: 1px solid rgba(232, 93, 38, 0.4);
+      background: var(--lime);
+      border: 3px solid var(--black);
+      border-radius: 18px;
+      padding: 16px 26px;
+      transform: rotate(-2deg);
+      box-shadow: 6px 6px 0px var(--black);
     }
 
-    .velocity-pill strong {
-      font: 800 22px 'Sora', sans-serif;
-      color: #ff9d42;
+    .velocity-sticker strong {
       display: block;
+      font: 800 22px 'Plus Jakarta Sans', sans-serif;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    .velocity-pill span {
+    .velocity-sticker span {
       font-size: 16px;
-      color: #cbd5e1;
+      font-weight: 700;
+      color: var(--black);
     }
 
     /* 3-Column Team Grid */
     .grid-3 {
-      position: relative;
-      z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 28px;
     }
 
     .card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.98) 100%);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 34px 32px 30px;
+      border-radius: 28px;
+      padding: 32px 32px 28px;
       display: flex;
       flex-direction: column;
-      min-height: 540px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
-      overflow: hidden;
+      min-height: 515px;
+      border: 3px solid var(--black);
+      box-shadow: 8px 8px 0px var(--black);
     }
 
     .card.c1 {
-      border-top: 4px solid var(--or);
-      background: linear-gradient(180deg, rgba(232, 93, 38, 0.1) 0%, rgba(18, 22, 29, 0.98) 45%);
+      background: var(--purple);
+      color: var(--white);
     }
 
     .card.c2 {
-      border-top: 4px solid var(--cy);
+      background: var(--lime);
+      color: var(--black);
     }
 
     .card.c3 {
-      border-top: 4px solid var(--gr);
+      background: var(--orange);
+      color: var(--white);
     }
 
     .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .avatar {
-      width: 74px;
-      height: 74px;
-      border-radius: 20px;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
       display: grid;
       place-items: center;
-      font: 800 28px 'Sora', sans-serif;
-      color: #ffffff;
+      font: 400 32px 'Anton', sans-serif;
+      letter-spacing: 1px;
+      border: 3px solid var(--black);
     }
 
     .c1 .avatar {
-      background: linear-gradient(135deg, var(--or), #ff8a5b);
-      box-shadow: 0 10px 24px rgba(232, 93, 38, 0.35);
+      background: var(--lime);
+      color: var(--black);
     }
 
     .c2 .avatar {
-      background: rgba(0, 210, 255, 0.14);
-      border: 1.5px solid rgba(0, 210, 255, 0.45);
+      background: var(--black);
+      color: var(--lime);
     }
 
     .c3 .avatar {
-      background: rgba(34, 197, 94, 0.14);
-      border: 1.5px solid rgba(34, 197, 94, 0.45);
+      background: var(--white);
+      color: var(--black);
     }
 
     .badge {
-      font: 700 14px 'Sora', sans-serif;
+      font: 800 14px 'Plus Jakarta Sans', sans-serif;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      padding: 7px 14px;
-      border-radius: 99px;
+      letter-spacing: 1.5px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transform: rotate(-2deg);
+      border: 2px solid var(--black);
     }
 
     .c1 .badge {
-      background: rgba(232, 93, 38, 0.16);
-      color: #ff9d42;
-      border: 1px solid rgba(232, 93, 38, 0.4);
+      background: var(--white);
+      color: var(--black);
     }
 
     .c2 .badge {
-      background: rgba(0, 210, 255, 0.12);
-      color: #5eead4;
-      border: 1px solid rgba(0, 210, 255, 0.35);
+      background: var(--purple);
+      color: var(--white);
     }
 
     .c3 .badge {
-      background: rgba(34, 197, 94, 0.12);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: var(--lime);
+      color: var(--black);
     }
 
     .role {
-      font: 700 16px 'Sora', sans-serif;
+      font: 800 15px 'Plus Jakarta Sans', sans-serif;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      margin-bottom: 8px;
-    }
-
-    .c1 .role {
-      color: #ff9d42;
-    }
-
-    .c2 .role {
-      color: var(--cy);
-    }
-
-    .c3 .role {
-      color: #4ade80;
+      margin-bottom: 6px;
+      opacity: 0.9;
     }
 
     .card h3 {
-      font: 800 34px/1.18 'Sora', sans-serif;
-      color: #ffffff;
+      font: 400 46px/1.05 'Anton', sans-serif;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
       margin-bottom: 18px;
-      letter-spacing: -0.5px;
     }
 
     .pts {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .pts li {
       position: relative;
-      padding-left: 24px;
-      font-size: 20px;
-      line-height: 1.48;
-      color: #cbd5e1;
+      padding-left: 22px;
+      font-size: 19px;
+      line-height: 1.45;
+      font-weight: 500;
     }
 
     .pts li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 11px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .c1 .pts li::before {
-      background: var(--or);
-      box-shadow: 0 0 8px var(--or);
-    }
-
-    .c2 .pts li::before {
-      background: var(--cy);
-      box-shadow: 0 0 8px var(--cy);
-    }
-
-    .c3 .pts li::before {
-      background: var(--gr);
-      box-shadow: 0 0 8px var(--gr);
+      top: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: currentColor;
     }
 
     .pts strong {
-      color: #ffffff;
-      font-weight: 600;
+      font-weight: 800;
     }
 
     /* Card 1: Tech Stack Chips */
@@ -344,12 +284,11 @@
     }
 
     .chip {
-      font: 600 15px 'Inter', sans-serif;
-      padding: 7px 14px;
+      font: 700 15px 'Plus Jakarta Sans', sans-serif;
+      padding: 8px 14px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #e2e8f0;
+      background: var(--black);
+      color: var(--white);
     }
 
     /* Card 2: Mini 2x2 Proof Grid */
@@ -361,95 +300,90 @@
     }
 
     .proof-box {
-      background: rgba(0, 210, 255, 0.07);
-      border: 1px solid rgba(0, 210, 255, 0.22);
-      border-radius: 14px;
+      background: var(--white);
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
       padding: 12px 16px;
     }
 
     .proof-box strong {
       display: block;
-      font: 800 24px 'Sora', sans-serif;
-      color: #ffffff;
+      font: 400 32px/1.1 'Anton', sans-serif;
+      color: var(--black);
     }
 
     .proof-box span {
       font-size: 14px;
-      color: #94a3b8;
+      font-weight: 700;
+      color: #374151;
     }
 
     /* Card 3: Advisory Focus Strip */
     .adv-box {
       margin-top: auto;
-      background: rgba(34, 197, 94, 0.08);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      border-radius: 16px;
-      padding: 16px 18px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 16px 20px;
     }
 
     .adv-box .adv-label {
-      font: 700 13px 'Sora', sans-serif;
+      font: 800 13px 'Plus Jakarta Sans', sans-serif;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: #4ade80;
+      color: var(--lime);
       margin-bottom: 6px;
     }
 
     .adv-box p {
       font-size: 17px;
-      line-height: 1.42;
-      color: #dcfce7;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--white);
     }
 
     /* Bottom Scaling Strip */
     .scale-bar {
-      position: relative;
-      z-index: 2;
-      background: linear-gradient(90deg, rgba(232, 93, 38, 0.14) 0%, rgba(22, 27, 34, 0.94) 38%, rgba(34, 197, 94, 0.12) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
+      background: var(--offwhite);
+      border: 3px solid var(--black);
+      border-radius: 22px;
       padding: 18px 28px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 22px;
     }
 
     .scale-tag {
       flex: none;
-      font: 700 15px 'Sora', sans-serif;
-      letter-spacing: 2px;
+      font: 800 15px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #0e1116;
-      background: linear-gradient(90deg, #ff9d42, #E85D26);
-      padding: 9px 18px;
-      border-radius: 10px;
+      color: var(--white);
+      background: var(--purple);
+      padding: 10px 18px;
+      border-radius: 12px;
+      transform: rotate(-1.5deg);
     }
 
     .scale-text {
       font-size: 20px;
-      color: #dce3ee;
+      font-weight: 500;
+      color: var(--black);
       flex: 1;
     }
 
     .scale-text strong {
-      color: #ffffff;
+      font-weight: 800;
     }
 
     /* Footer */
     .foot {
-      position: relative;
-      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 17px;
-      color: #636c7a;
-    }
-
-    .foot-tag {
-      color: #8b94a3;
-      font-weight: 500;
+      font-size: 16px;
+      font-weight: 700;
+      color: #6B7280;
     }
   </style>
 </head>
@@ -457,28 +391,21 @@
 <body>
   <div id="stage">
     <div class="topbar">
-      <div class="eye-wrap">
-        <span class="dot"></span>
-        <div class="eye">TEAM STRENGTH</div>
-      </div>
+      <div class="eye-pill">TEAM STRENGTH</div>
       <div class="brand">
-        <strong>CRUIZR</strong>
-        <span class="sep"></span>
-        <span>09</span>
+        <span>CRUIZR</span>
+        <span class="num">09</span>
       </div>
     </div>
 
     <div class="hero">
       <div>
-        <h1>Built Solo in <span>6 Months</span></h1>
-        <p class="sub">Full-stack execution from zero to 1,000+ live riders—built, shipped, and validated with ₹0
-          marketing spend.</p>
+        <h1>BUILT SOLO IN <span>6 MONTHS</span></h1>
+        <p class="sub">Full-stack execution from zero to 1,000+ live riders—built, shipped, and validated with ₹0 marketing spend.</p>
       </div>
-      <div class="velocity-pill">
-        <div>
-          <strong>High-Velocity Execution</strong>
-          <span>Solo-engineered · Live on Play Store</span>
-        </div>
+      <div class="velocity-sticker">
+        <strong>High-Velocity Execution</strong>
+        <span>Solo-engineered · Live on Play Store</span>
       </div>
     </div>
 
@@ -492,8 +419,7 @@
         <div class="role">Solo Founder &amp; Java Full-Stack Dev</div>
         <h3>Abhishek</h3>
         <ul class="pts">
-          <li>Built the entire CRUIZR platform solo in <strong>6 months</strong> across Java backend and React Native /
-            Expo mobile.</li>
+          <li>Built the entire CRUIZR platform solo in <strong>6 months</strong> across Java backend and React Native / Expo mobile.</li>
           <li>Engineered <strong>VOX Intercom, BLE Mesh, Live 3D Map &amp; Crash SOS</strong> end-to-end.</li>
         </ul>
         <div class="chips">
@@ -508,7 +434,7 @@
       <div class="card c2">
         <div class="card-head">
           <div class="avatar">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2"
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B4F000" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
               <path
@@ -541,7 +467,7 @@
       <div class="card c3">
         <div class="card-head">
           <div class="avatar">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2"
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
               <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -552,10 +478,8 @@
         <div class="role">Mentors &amp; Advisors</div>
         <h3>Faculty &amp; GICRISE</h3>
         <ul class="pts">
-          <li>Guided by <strong>college faculty mentors</strong> on product validation, architecture, and startup
-            readiness.</li>
-          <li>Seeking <strong>GICRISE support</strong> to accelerate engineering, club growth, and OEM partnerships.
-          </li>
+          <li>Guided by <strong>college faculty mentors</strong> on product validation, architecture, and startup readiness.</li>
+          <li>Seeking <strong>GICRISE support</strong> to accelerate engineering, club growth, and OEM partnerships.</li>
         </ul>
         <div class="adv-box">
           <div class="adv-label">Next Scaling Priorities</div>
@@ -568,14 +492,13 @@
     <div class="scale-bar">
       <span class="scale-tag">Founder Edge</span>
       <div class="scale-text">
-        <strong>Zero external burn to reach product-market validation</strong>—every rupee of GICRISE &amp; seed support
-        goes directly into scaling riders, iOS, and club partnerships.
+        <strong>Zero external burn to reach product-market validation</strong>—every rupee of GICRISE &amp; seed support goes directly into scaling riders, iOS, and club partnerships.
       </div>
     </div>
 
     <div class="foot">
       <span>CRUIZR Team &amp; Advisory · Built in India for Indian riders</span>
-      <span class="foot-tag">CRUIZR · Investor Deck</span>
+      <span>CRUIZR · Investor Deck</span>
     </div>
   </div>
   <script>

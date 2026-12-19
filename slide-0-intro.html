@@ -4,29 +4,26 @@
 <meta charset="UTF-8">
 <title>CRUIZR – Cover Slide</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0B0B0D;
-  --panel: #111114;
-  --ink: #F3F1EC;
-  --ink-dim: #9A9891;
-  --ink-faint: #575652;
-  --line: rgba(243, 241, 236, 0.11);
-  --line-strong: rgba(243, 241, 236, 0.2);
-  --accent: #E85D26;
+  --white: #FFFFFF;
+  --offwhite: #F4F4F5;
+  --black: #111111;
+  --purple: #6222E6;
+  --orange: #F24E1E;
+  --lime: #B4F000;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #050506; overflow: hidden; }
+html, body { height: 100%; background: #0A0A0A; overflow: hidden; }
 
 body {
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  color: var(--ink);
+  color: var(--white);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,214 +33,243 @@ body {
   flex: none;
   transform-origin: center;
   position: relative;
-  padding: 56px 96px 52px;
+  background: var(--black);
+  border: 24px solid var(--white);
+  border-radius: 44px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--bg);
-  overflow: hidden;
 }
 
-/* Subtle paper/asphalt grain */
-#stage::after {
+/* Subtle Neo-Brutalist dot pattern */
+#stage::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(243, 241, 236, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
   pointer-events: none;
-  opacity: 0.55;
 }
 
-/* Top Metadata Bar */
+/* Top Bar */
 .topbar {
   position: relative;
   z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
+  padding: 36px 56px 0;
 }
 
 .top-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
-.accent-mark {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  display: inline-block;
+.meta-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.live-pill {
+  background: var(--purple);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
 }
 
 .top-right {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 16px;
 }
 
-.status-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
+.brand-pill {
+  background: var(--orange);
+  color: var(--black);
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-family: 'Anton', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 3px solid var(--lime);
+  transform: rotate(2deg);
 }
 
-.status-live::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
+.slide-badge {
+  background: var(--white);
+  color: var(--black);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
-.slide-num {
-  color: var(--ink-faint);
-}
-
-/* Main Split Grid */
+/* Main Content */
 .main {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
-  gap: 84px;
+  gap: 52px;
+  padding: 20px 56px;
   align-items: center;
   flex: 1;
-  padding: 24px 0;
 }
 
-/* Left Editorial Column */
-.kicker {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 26px;
-}
-
-.wordmark {
-  font-size: 148px;
+.sticker-kicker {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 16px;
   font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  color: var(--ink);
-  margin-bottom: 34px;
-}
-
-.wordmark .dot {
-  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 12px;
+  transform: rotate(-2deg);
+  margin-bottom: 24px;
 }
 
 .tagline {
-  font-size: 38px;
-  font-weight: 600;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 74px;
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--white);
   margin-bottom: 22px;
-  max-width: 780px;
 }
 
-.tagline span {
-  color: var(--ink-dim);
-  font-weight: 500;
+.tagline .hl {
+  color: var(--lime);
 }
 
 .desc {
-  font-size: 22px;
-  line-height: 1.58;
-  color: var(--ink-dim);
-  max-width: 720px;
-  margin-bottom: 44px;
+  font-size: 23px;
+  line-height: 1.48;
+  font-weight: 500;
+  color: #D4D4D8;
+  max-width: 780px;
+  margin-bottom: 32px;
 }
 
-/* Clean Typographic Capability List */
 .capabilities {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 36px;
-  max-width: 680px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  gap: 14px;
+  max-width: 760px;
 }
 
-.cap-item {
+.cap-card {
+  background: #1C1C1F;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 16px 20px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
 }
 
 .cap-idx {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  color: var(--ink-faint);
+  background: var(--purple);
+  color: var(--white);
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .cap-name {
   font-size: 18px;
-  font-weight: 500;
-  color: var(--ink);
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--white);
 }
 
-/* Right Telemetry Frame */
-.telemetry-frame {
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+/* Right Bento Telemetry + Traction */
+.right-col {
   display: flex;
   flex-direction: column;
-  height: 590px;
-  overflow: hidden;
+  gap: 20px;
 }
 
-.frame-head {
+.telemetry-card {
+  background: var(--offwhite);
+  color: var(--black);
+  border-radius: 28px;
+  padding: 24px 28px;
+  border: 4px solid var(--white);
+}
+
+.tele-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--line);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.tele-title {
+  background: var(--black);
+  color: var(--lime);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.frame-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
+.tele-meta {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-.frame-meta {
-  color: var(--ink-dim);
+.map-box {
+  background: var(--black);
+  border-radius: 20px;
+  height: 220px;
+  overflow: hidden;
+  margin-bottom: 18px;
 }
 
-.map-wrap {
-  position: relative;
-  flex: 1;
-  background: #0E0E11;
-}
-
-.map-wrap svg {
+.map-box svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Subtle, restrained SVG motion */
 .mesh-line {
   animation: meshFlow 2.6s linear infinite;
 }
@@ -251,114 +277,139 @@ body {
   to { stroke-dashoffset: -24; }
 }
 
-.lead-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: subtlePulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-@keyframes subtlePulse {
-  0%   { transform: scale(1); opacity: 0.75; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
-
-.frame-metrics {
+.tele-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  background: var(--panel);
+  gap: 12px;
 }
 
-.fm {
-  padding: 20px 24px;
-  border-right: 1px solid var(--line);
+.tm {
+  background: var(--white);
+  border: 2px solid #E4E4E7;
+  border-radius: 16px;
+  padding: 14px 16px;
 }
-.fm:last-child { border-right: none; }
 
-.fm strong {
+.tm strong {
   display: block;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--black);
+}
+
+.tm span {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #52525B;
+}
+
+.traction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.t-box {
+  background: #1C1C1F;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+
+.t-box.accent {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+.t-box strong {
+  display: block;
+  font-family: 'Anton', sans-serif;
+  font-size: 32px;
+  line-height: 1.05;
+  color: var(--lime);
   margin-bottom: 4px;
 }
 
-.fm span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
+.t-box.accent strong {
+  color: var(--white);
 }
 
-/* Bottom Editorial Ledger */
-.ledger {
+.t-box span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #D4D4D8;
+}
+
+/* Bottom White Cutout Bar */
+.bottom-cutout {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 84px;
-  align-items: center;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.presenter {
+  background: var(--white);
+  color: var(--black);
+  padding: 22px 56px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.mega-title {
+  display: flex;
   align-items: baseline;
+  gap: 24px;
+}
+
+.mega-cruizr {
+  font-family: 'Anton', sans-serif;
+  font-size: 92px;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--black);
+}
+
+.mega-deck {
+  font-family: 'Anton', sans-serif;
+  font-size: 92px;
+  line-height: 0.88;
+  color: var(--orange);
+  background: var(--black);
+  padding: 6px 24px;
+  border-radius: 16px;
+  transform: rotate(-1.5deg);
+}
+
+.presenter-block {
+  text-align: right;
 }
 
 .presenter-name {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--black);
 }
 
 .presenter-role {
   font-size: 16px;
-  color: var(--ink-dim);
-  margin-left: 14px;
+  font-weight: 600;
+  color: #52525B;
+  margin-top: 2px;
 }
 
-.deck-label {
-  font-family: 'IBM Plex Mono', monospace;
+.investor-tag {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--lime);
+  color: var(--black);
   font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.traction {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.t-item {
-  padding-left: 22px;
-  border-left: 1px solid var(--line);
-}
-.t-item:first-child {
-  padding-left: 0;
-  border-left: none;
-}
-
-.t-item strong {
-  display: block;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-
-.t-item span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-dim);
+  padding: 4px 12px;
+  border-radius: 8px;
 }
 </style>
 </head>
@@ -367,165 +418,138 @@ body {
   <!-- Top Bar -->
   <header class="topbar">
     <div class="top-left">
-      <span class="accent-mark"></span>
-      <span>GICRISE Pitch Deck · Dec 2026</span>
+      <span class="meta-pill">GICRISE Pitch Deck · Dec 2026</span>
+      <span class="live-pill"><span class="live-dot"></span>Live on Google Play · India</span>
     </div>
     <div class="top-right">
-      <span class="status-live">Live on Google Play · India</span>
-      <span class="slide-num">01 / COVER</span>
+      <span class="brand-pill">CRUIZR</span>
+      <span class="slide-badge">01 / COVER</span>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="main">
-    <!-- Left: Brand & Positioning -->
     <div>
-      <div class="kicker">Zero-Hardware Convoy Intelligence</div>
-      <h1 class="wordmark">CRUIZR<span class="dot">.</span></h1>
-      <p class="tagline">
-        Ride together. Stay connected.<br>
-        <span>Even off-grid.</span>
-      </p>
+      <div class="sticker-kicker">Zero-Hardware Convoy Intelligence</div>
+      <h1 class="tagline">
+        Ride together.<br>
+        Stay connected.<br>
+        <span class="hl">Even off-grid.</span>
+      </h1>
       <p class="desc">
         Turning any smartphone into a VOX intercom, off-grid BLE Mesh network, and automated crash shield—built for Indian highway and mountain convoys.
       </p>
 
       <div class="capabilities">
-        <div class="cap-item">
+        <div class="cap-card">
           <span class="cap-idx">01</span>
           <span class="cap-name">VOX Smart Intercom</span>
         </div>
-        <div class="cap-item">
+        <div class="cap-card">
           <span class="cap-idx">02</span>
           <span class="cap-name">Off-Grid BLE Mesh</span>
         </div>
-        <div class="cap-item">
+        <div class="cap-card">
           <span class="cap-idx">03</span>
           <span class="cap-name">Live 3D Convoy Radar</span>
         </div>
-        <div class="cap-item">
+        <div class="cap-card">
           <span class="cap-idx">04</span>
           <span class="cap-name">Automated Crash SOS</span>
         </div>
       </div>
     </div>
 
-    <!-- Right: Minimalist Topographic Telemetry Visual -->
-    <aside class="telemetry-frame">
-      <div class="frame-head">
-        <span class="frame-title">
-          <span class="accent-mark"></span>
-          CONVOY MESH · 4/4 SYNCED
-        </span>
-        <span class="frame-meta">NO CELL SIGNAL · BLE ACTIVE</span>
+    <aside class="right-col">
+      <div class="telemetry-card">
+        <div class="tele-head">
+          <span class="tele-title">CONVOY MESH · 4/4 SYNCED</span>
+          <span class="tele-meta">NO CELL SIGNAL · BLE ACTIVE</span>
+        </div>
+
+        <div class="map-box">
+          <svg viewBox="0 0 700 260" preserveAspectRatio="xMidYMid slice" aria-label="Convoy telemetry map showing 4 synced riders">
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+              <line x1="140" y1="0" x2="140" y2="260"/>
+              <line x1="280" y1="0" x2="280" y2="260"/>
+              <line x1="420" y1="0" x2="420" y2="260"/>
+              <line x1="560" y1="0" x2="560" y2="260"/>
+              <line x1="0" y1="85" x2="700" y2="85"/>
+              <line x1="0" y1="170" x2="700" y2="170"/>
+            </g>
+            <path d="M 50 220 C 170 210, 230 140, 350 130 C 470 120, 520 70, 650 55"
+                  fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="10" stroke-linecap="round"/>
+            <path class="mesh-line"
+                  d="M 140 205 C 210 185, 250 155, 300 140 C 360 125, 410 118, 460 105 C 515 90, 550 72, 595 62"
+                  fill="none" stroke="#B4F000" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+            <g transform="translate(140, 205)">
+              <circle r="8" fill="#111111" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="14" y="5" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13">R-04 SWEEP</text>
+            </g>
+            <g transform="translate(300, 140)">
+              <circle r="8" fill="#111111" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="-45" y="-14" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13">R-03</text>
+            </g>
+            <g transform="translate(460, 105)">
+              <circle r="8" fill="#111111" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="14" y="16" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13">R-02</text>
+            </g>
+            <g transform="translate(595, 62)">
+              <circle r="10" fill="#F24E1E" stroke="#B4F000" stroke-width="3"/>
+              <text x="-95" y="-14" fill="#B4F000" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">R-01 LEAD</text>
+            </g>
+            <text x="20" y="28" fill="#A1A1AA" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">ELEV 2,410M · NH-3 PASS</text>
+            <text x="20" y="244" fill="#A1A1AA" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">VOX LATENCY: 18MS · MESH HOP: 3</text>
+          </svg>
+        </div>
+
+        <div class="tele-metrics">
+          <div class="tm">
+            <strong>₹0</strong>
+            <span>Extra Hardware</span>
+          </div>
+          <div class="tm">
+            <strong>3,351+ m</strong>
+            <span>VOX Audio Used</span>
+          </div>
+          <div class="tm">
+            <strong>4,800+ km</strong>
+            <span>Rides Logged</span>
+          </div>
+        </div>
       </div>
 
-      <div class="map-wrap">
-        <svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" aria-label="Minimalist convoy telemetry map showing 4 synced riders on an off-grid route">
-          <!-- Subtle Coordinate Grid -->
-          <g stroke="rgba(243,241,236,0.04)" stroke-width="1">
-            <line x1="140" y1="0" x2="140" y2="440"/>
-            <line x1="280" y1="0" x2="280" y2="440"/>
-            <line x1="420" y1="0" x2="420" y2="440"/>
-            <line x1="560" y1="0" x2="560" y2="440"/>
-            <line x1="0" y1="110" x2="700" y2="110"/>
-            <line x1="0" y1="220" x2="700" y2="220"/>
-            <line x1="0" y1="330" x2="700" y2="330"/>
-          </g>
-
-          <!-- Topographic Elevation Contours -->
-          <g fill="none" stroke="rgba(243,241,236,0.07)" stroke-width="1">
-            <path d="M-20 310 C 120 290, 190 170, 320 150 C 450 130, 520 40, 720 20"/>
-            <path d="M-20 355 C 140 335, 210 215, 340 195 C 470 175, 540 85, 720 65"/>
-            <path d="M-20 425 C 170 410, 260 305, 390 285 C 520 265, 590 185, 720 165"/>
-            <path d="M120 460 C 260 430, 340 350, 470 335 C 580 320, 640 260, 720 245"/>
-          </g>
-
-          <!-- Highway Route Base -->
-          <path d="M 60 390 C 180 380, 220 260, 340 240 C 460 220, 510 130, 640 100"
-                fill="none" stroke="rgba(243,241,236,0.16)" stroke-width="10" stroke-linecap="round"/>
-
-          <!-- Active BLE Mesh Signal Line between Riders -->
-          <path class="mesh-line"
-                d="M 164 348 C 215 315, 245 275, 291 255 C 340 234, 395 224, 447 199 C 500 173, 535 142, 577 121"
-                fill="none" stroke="#E85D26" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
-
-          <!-- Rider 04 (Sweep) -->
-          <g transform="translate(164, 348)">
-            <circle r="7" fill="#0E0E11" stroke="#F3F1EC" stroke-width="2.5"/>
-            <text x="16" y="5" fill="#9A9891" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1">R-04 SWEEP</text>
-          </g>
-
-          <!-- Rider 03 -->
-          <g transform="translate(291, 255)">
-            <circle r="7" fill="#0E0E11" stroke="#F3F1EC" stroke-width="2.5"/>
-            <text x="-48" y="-14" fill="#9A9891" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1">R-03</text>
-          </g>
-
-          <!-- Rider 02 -->
-          <g transform="translate(447, 199)">
-            <circle r="7" fill="#0E0E11" stroke="#F3F1EC" stroke-width="2.5"/>
-            <text x="16" y="16" fill="#9A9891" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1">R-02</text>
-          </g>
-
-          <!-- Rider 01 (Lead) -->
-          <g transform="translate(577, 121)">
-            <circle class="lead-pulse" r="10" fill="none" stroke="#E85D26" stroke-width="1.5"/>
-            <circle r="8" fill="#E85D26"/>
-            <circle r="3" fill="#0E0E11"/>
-            <text x="-102" y="-18" fill="#F3F1EC" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="1">R-01 LEAD</text>
-          </g>
-
-          <!-- Corner Map Telemetry Stamp -->
-          <text x="24" y="36" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.2">ELEV 2,410M · NH-3 PASS</text>
-          <text x="24" y="416" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.2">VOX LATENCY: 18MS · MESH HOP: 3</text>
-        </svg>
-      </div>
-
-      <div class="frame-metrics">
-        <div class="fm">
+      <div class="traction-grid">
+        <div class="t-box accent">
+          <strong>1,000+</strong>
+          <span>Downloads</span>
+        </div>
+        <div class="t-box">
+          <strong>4.6 ★</strong>
+          <span>Play Rating</span>
+        </div>
+        <div class="t-box">
+          <strong>42+</strong>
+          <span>Riding Clubs</span>
+        </div>
+        <div class="t-box">
           <strong>₹0</strong>
-          <span>Extra Hardware</span>
-        </div>
-        <div class="fm">
-          <strong>3,351+ m</strong>
-          <span>VOX Audio Used</span>
-        </div>
-        <div class="fm">
-          <strong>4,800+ km</strong>
-          <span>Rides Logged</span>
+          <span>Ad Spend</span>
         </div>
       </div>
     </aside>
   </main>
 
-  <!-- Bottom Ledger -->
-  <footer class="ledger">
-    <div class="presenter">
-      <div>
-        <span class="presenter-name">Abhishek</span>
-        <span class="presenter-role">Solo Founder · Java Full-Stack Developer</span>
-      </div>
-      <span class="deck-label">Investor Deck</span>
+  <!-- Bottom White Cutout Bar -->
+  <footer class="bottom-cutout">
+    <div class="mega-title">
+      <span class="mega-cruizr">CRUIZR</span>
+      <span class="mega-deck">PITCH DECK</span>
     </div>
-
-    <div class="traction">
-      <div class="t-item">
-        <strong>1,000+</strong>
-        <span>Downloads</span>
-      </div>
-      <div class="t-item">
-        <strong>4.6 ★</strong>
-        <span>Play Rating</span>
-      </div>
-      <div class="t-item">
-        <strong>42+</strong>
-        <span>Riding Clubs</span>
-      </div>
-      <div class="t-item">
-        <strong>₹0</strong>
-        <span>Ad Spend</span>
-      </div>
+    <div class="presenter-block">
+      <div class="presenter-name">Abhishek</div>
+      <div class="presenter-role">Solo Founder · Java Full-Stack Developer</div>
+      <span class="investor-tag">Investor Deck</span>
     </div>
   </footer>
 </div>

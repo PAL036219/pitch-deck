@@ -4,29 +4,24 @@
 <meta charset="UTF-8">
 <title>CRUIZR – Competitive Analysis</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --mute: #9ba3b0;
-  --or: #E85D26;
-  --am: #ff9d42;
-  --cy: #00D2FF;
-  --gr: #22c55e;
-  --red: #ef4444;
+  --white: #FFFFFF;
+  --gray: #F4F4F5;
+  --black: #111111;
+  --purple: #6222E6;
+  --orange: #F24E1E;
+  --lime: #B4F000;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #07090c; overflow: hidden; }
+html, body { height: 100%; background: #111111; overflow: hidden; }
 body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--black);
 }
 
 #stage {
@@ -35,28 +30,12 @@ body {
   flex: none;
   transform-origin: center;
   position: relative;
-  padding: 58px 104px 48px;
+  padding: 50px 96px 42px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background:
-    radial-gradient(880px 520px at 36% -8%, rgba(232, 93, 38, 0.14), transparent 65%),
-    radial-gradient(760px 460px at 94% 106%, rgba(0, 210, 255, 0.11), transparent 62%),
-    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  background: var(--white);
   overflow: hidden;
-}
-
-/* Subtle engineering grid */
-#stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 78%);
-  pointer-events: none;
 }
 
 /* Top bar */
@@ -64,268 +43,286 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 2;
 }
-.eye-wrap {
-  display: flex;
+.eye-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  background: var(--black);
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--lime);
 }
-.dot {
+.eye-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--or);
-  box-shadow: 0 0 14px var(--or);
-}
-.eye {
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 4.5px;
-  color: var(--or);
+  background: var(--lime);
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  color: #7d8696;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #6b7280;
 }
-.brand strong { color: var(--text); }
-.brand .sep { width: 1px; height: 20px; background: var(--line); }
+.brand strong { color: var(--black); }
+.brand .sep { width: 2px; height: 18px; background: #d1d5db; }
 
-/* Hero header */
+/* Hero */
 .hero {
-  position: relative;
-  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
 }
 h1 {
-  font: 800 68px/1.08 'Sora', sans-serif;
-  letter-spacing: -1.5px;
-  margin-bottom: 10px;
+  font-family: 'Anton', sans-serif;
+  font-size: 88px;
+  line-height: 0.96;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--black);
 }
-h1 span {
-  background: linear-gradient(90deg, #00D2FF 0%, #5eead4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.sticker-lime {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--black);
+  padding: 4px 20px;
+  border-radius: 14px;
+  transform: rotate(-2deg);
+  margin: 0 6px;
 }
 .sub {
-  font-size: 26px;
-  font-weight: 400;
-  color: var(--mute);
-  max-width: 1320px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #4b5563;
+  max-width: 760px;
+  text-align: right;
+  line-height: 1.35;
 }
 
-/* Comparison Table Wrapper */
-.table-wrap {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(22, 27, 36, 0.92) 0%, rgba(16, 20, 27, 0.96) 100%);
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+/* Bento Grid */
+.bento {
+  display: grid;
+  grid-template-columns: 1.65fr 0.75fr;
+  gap: 24px;
+  align-items: stretch;
 }
 
+/* Left Bento: Comparison Matrix Card */
+.matrix-card {
+  background: var(--gray);
+  border-radius: 28px;
+  padding: 24px 28px;
+  border: 2px solid #e4e4e7;
+}
 table.comp {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
 }
-
-table.comp col.c-feat { width: 30%; }
-table.comp col.c-us   { width: 20%; }
-table.comp col.c-oth  { width: 16.66%; }
+table.comp col.c-feat { width: 34%; }
+table.comp col.c-us   { width: 21%; }
+table.comp col.c-oth  { width: 15%; }
 
 table.comp th,
 table.comp td {
-  padding: 21px 22px;
+  padding: 15px 12px;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1.5px solid #e4e4e7;
   vertical-align: middle;
 }
-
-table.comp tbody tr:last-child td {
-  border-bottom: none;
-}
+table.comp tbody tr:last-child td { border-bottom: none; }
 
 table.comp thead th {
-  background: rgba(255, 255, 255, 0.03);
-  font-family: 'Sora', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: #cbd5e1;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #3f3f46;
+  padding-bottom: 16px;
 }
-
 table.comp th:first-child,
 table.comp td:first-child {
   text-align: left;
-  padding-left: 34px;
+  padding-left: 10px;
 }
-
 table.comp td:first-child {
-  font-size: 22px;
-  font-weight: 600;
-  color: #f1f5f9;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--black);
 }
-
 .feat-sub {
   display: block;
-  font-size: 15px;
-  font-weight: 400;
-  color: #7c8696;
-  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #71717a;
+  margin-top: 2px;
 }
 
-/* Highlighted CRUIZR Column */
+/* Highlighted CRUIZR column */
 table.comp th.cruizr-col {
-  background: linear-gradient(180deg, rgba(232, 93, 38, 0.28) 0%, rgba(232, 93, 38, 0.14) 100%);
-  border-left: 2px solid rgba(232, 93, 38, 0.65);
-  border-right: 2px solid rgba(232, 93, 38, 0.65);
-  color: #ffffff;
-  font-size: 26px;
-  position: relative;
+  background: var(--purple);
+  color: var(--white);
+  border-radius: 18px 18px 0 0;
+  font-size: 28px;
 }
-.us-badge {
-  display: inline-block;
-  margin-top: 6px;
-  font: 700 12px 'Sora', sans-serif;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: var(--or);
-  color: #fff;
-}
-
 table.comp td.cruizr-col {
-  background: rgba(232, 93, 38, 0.09);
-  border-left: 2px solid rgba(232, 93, 38, 0.45);
-  border-right: 2px solid rgba(232, 93, 38, 0.45);
+  background: rgba(98, 34, 230, 0.08);
+  border-left: 2px solid rgba(98, 34, 230, 0.2);
+  border-right: 2px solid rgba(98, 34, 230, 0.2);
+}
+table.comp tr.price-row td.cruizr-col {
+  border-radius: 0 0 18px 18px;
+  background: var(--purple);
+  color: var(--lime);
 }
 
-/* Status Pills */
 .badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 18px;
-  font-weight: 600;
-  padding: 7px 16px;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 12px;
   border-radius: 99px;
   white-space: nowrap;
 }
 .b-yes {
-  background: rgba(34, 197, 94, 0.16);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #4ade80;
-  font-weight: 700;
+  background: var(--lime);
+  color: var(--black);
 }
 .b-yes-muted {
-  background: rgba(34, 197, 94, 0.09);
-  border: 1px solid rgba(34, 197, 94, 0.22);
-  color: #86efac;
+  background: #dcfce7;
+  color: #166534;
 }
 .b-part {
-  background: rgba(255, 157, 66, 0.12);
-  border: 1px solid rgba(255, 157, 66, 0.3);
-  color: #fbbf24;
+  background: #fef3c7;
+  color: #92400e;
 }
 .b-no {
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  color: #f87171;
-  font-weight: 500;
+  background: #fee2e2;
+  color: #991b1b;
 }
 .b-no-icon {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(239, 68, 68, 0.09);
-  color: #ef4444;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-/* Price Row */
-tr.price-row td {
-  background: rgba(255, 255, 255, 0.02);
-  padding-top: 24px;
-  padding-bottom: 24px;
-}
-tr.price-row td.cruizr-col {
-  background: rgba(232, 93, 38, 0.16);
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 16px;
+  font-weight: 800;
 }
 .price-us {
-  font: 800 23px 'Sora', sans-serif;
-  color: #5eead4;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  color: var(--lime);
 }
 .price-oth {
-  font: 600 20px 'Inter', sans-serif;
-  color: #9ba3b0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #52525b;
 }
 .price-high {
-  font: 700 20px 'Inter', sans-serif;
-  color: #fca5a5;
+  font-size: 16px;
+  font-weight: 800;
+  color: #dc2626;
 }
 
-/* Bottom Moat Strip */
-.moat-bar {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(90deg, rgba(0, 210, 255, 0.12) 0%, rgba(22, 27, 34, 0.94) 40%, rgba(232, 93, 38, 0.14) 100%);
-  border: 1px solid rgba(0, 210, 255, 0.3);
-  border-radius: 18px;
-  padding: 18px 28px;
+/* Right Bento Column */
+.side-bento {
   display: flex;
-  align-items: center;
-  gap: 22px;
+  flex-direction: column;
+  gap: 20px;
 }
-.moat-tag {
-  flex: none;
-  font: 700 16px 'Sora', sans-serif;
-  letter-spacing: 2px;
+.bento-card {
+  border-radius: 28px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bento-purple {
+  background: var(--purple);
+  color: var(--white);
+  flex: 1.2;
+}
+.bento-orange {
+  background: var(--orange);
+  color: var(--white);
+  flex: 1;
+}
+.tag-sticker {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #0b1117;
-  background: linear-gradient(90deg, var(--cy), #5eead4);
-  padding: 9px 18px;
+  padding: 6px 16px;
   border-radius: 10px;
+  transform: rotate(-2deg);
+  margin-bottom: 14px;
 }
-.moat-text {
-  font-size: 21px;
-  color: #dce3ee;
-  line-height: 1.4;
+.bento-purple .tag-sticker {
+  background: var(--lime);
+  color: var(--black);
 }
-.moat-text strong { color: #ffffff; }
+.bento-orange .tag-sticker {
+  background: var(--black);
+  color: var(--white);
+}
+.bento-card h3 {
+  font-family: 'Anton', sans-serif;
+  font-size: 38px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.bento-card p {
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+.bento-card b { font-weight: 800; color: var(--white); }
+.big-stat {
+  font-family: 'Anton', sans-serif;
+  font-size: 54px;
+  line-height: 1;
+  color: var(--lime);
+  margin: 8px 0;
+}
 
 /* Footer */
 .foot {
-  position: relative;
-  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 17px;
-  color: #636c7a;
+  font-size: 16px;
+  font-weight: 600;
+  color: #71717a;
 }
 .foot-tag {
-  color: #8b94a3;
-  font-weight: 500;
+  color: var(--black);
+  font-weight: 800;
 }
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="topbar">
-    <div class="eye-wrap">
-      <span class="dot"></span>
-      <div class="eye">COMPETITIVE ANALYSIS</div>
+    <div class="eye-pill">
+      <span class="eye-dot"></span>
+      <span>COMPETITIVE ANALYSIS</span>
     </div>
     <div class="brand">
       <strong>CRUIZR</strong>
@@ -335,97 +332,109 @@ tr.price-row td.cruizr-col {
   </div>
 
   <div class="hero">
-    <h1>Why <span>CRUIZR</span> Wins</h1>
+    <h1>WHY <span class="sticker-lime">CRUIZR</span> WINS</h1>
     <p class="sub">The only zero-hardware, VOX + BLE Mesh convoy platform purpose-built for Indian riding groups.</p>
   </div>
 
-  <div class="table-wrap">
-    <table class="comp">
-      <colgroup>
-        <col class="c-feat">
-        <col class="c-us">
-        <col class="c-oth">
-        <col class="c-oth">
-        <col class="c-oth">
-      </colgroup>
-      <thead>
-        <tr>
-          <th>Capability</th>
-          <th class="cruizr-col">
-            CRUIZR
-            <div><span class="us-badge">Zero-Hardware Edge</span></div>
-          </th>
-          <th>Google Maps</th>
-          <th>REVER / Calimoto</th>
-          <th>Sena / Cardo</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            Live Convoy Radar &amp; 3D Markers
-            <span class="feat-sub">Shared group telemetry &amp; glove-friendly HUD</span>
-          </td>
-          <td class="cruizr-col"><span class="badge b-yes">✓ Built-in</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="badge b-part">Paid Only</span></td>
-          <td><span class="badge b-no">✗ Hardware Only</span></td>
-        </tr>
-        <tr>
-          <td>
-            Hands-Free VOX Smart Intercom
-            <span class="feat-sub">Auto voice-activated group talk while riding</span>
-          </td>
-          <td class="cruizr-col"><span class="badge b-yes">✓ Zero Hardware</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="badge b-yes-muted">✓ Hardware Only</span></td>
-        </tr>
-        <tr>
-          <td>
-            Off-Grid BLE Mesh (No Signal)
-            <span class="feat-sub">Maintains convoy comms in highway dead zones</span>
-          </td>
-          <td class="cruizr-col"><span class="badge b-yes">✓ Included</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="badge b-part">Short Range</span></td>
-        </tr>
-        <tr>
-          <td>
-            Automated Crash &amp; SOS Alerts
-            <span class="feat-sub">Instant convoy broadcast on crash or stall</span>
-          </td>
-          <td class="cruizr-col"><span class="badge b-yes">✓ Automated</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="badge b-part">Limited</span></td>
-          <td><span class="badge b-part">Flagship Only</span></td>
-        </tr>
-        <tr>
-          <td>
-            Indian Clubs, Garage &amp; Challenges
-            <span class="feat-sub">Localized community, rides &amp; leaderboards</span>
-          </td>
-          <td class="cruizr-col"><span class="badge b-yes">✓ Native</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-          <td><span class="b-no-icon">✗</span></td>
-        </tr>
-        <tr class="price-row">
-          <td>Cost to Rider</td>
-          <td class="cruizr-col"><span class="price-us">Free / ₹159/m</span></td>
-          <td><span class="price-oth">Free</span></td>
-          <td><span class="price-oth">₹3,500+/yr</span></td>
-          <td><span class="price-high">₹11K – ₹46K+</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <div class="bento">
+    <!-- Left: High-Contrast Comparison Matrix -->
+    <div class="matrix-card">
+      <table class="comp">
+        <colgroup>
+          <col class="c-feat">
+          <col class="c-us">
+          <col class="c-oth">
+          <col class="c-oth">
+          <col class="c-oth">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="cruizr-col">CRUIZR</th>
+            <th>Google Maps</th>
+            <th>REVER / Calimoto</th>
+            <th>Sena / Cardo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              Live Convoy Radar &amp; 3D Markers
+              <span class="feat-sub">Shared group telemetry &amp; glove-friendly HUD</span>
+            </td>
+            <td class="cruizr-col"><span class="badge b-yes">✓ Built-in</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="badge b-part">Paid Only</span></td>
+            <td><span class="badge b-no">Hardware Only</span></td>
+          </tr>
+          <tr>
+            <td>
+              Hands-Free VOX Smart Intercom
+              <span class="feat-sub">Auto voice-activated group talk while riding</span>
+            </td>
+            <td class="cruizr-col"><span class="badge b-yes">✓ Zero Hardware</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="badge b-yes-muted">Hardware Only</span></td>
+          </tr>
+          <tr>
+            <td>
+              Off-Grid BLE Mesh (No Signal)
+              <span class="feat-sub">Maintains convoy comms in highway dead zones</span>
+            </td>
+            <td class="cruizr-col"><span class="badge b-yes">✓ Included</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="badge b-part">Short Range</span></td>
+          </tr>
+          <tr>
+            <td>
+              Automated Crash &amp; SOS Alerts
+              <span class="feat-sub">Instant convoy broadcast on crash or stall</span>
+            </td>
+            <td class="cruizr-col"><span class="badge b-yes">✓ Automated</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="badge b-part">Limited</span></td>
+            <td><span class="badge b-part">Flagship Only</span></td>
+          </tr>
+          <tr>
+            <td>
+              Indian Clubs, Garage &amp; Challenges
+              <span class="feat-sub">Localized community, rides &amp; leaderboards</span>
+            </td>
+            <td class="cruizr-col"><span class="badge b-yes">✓ Native</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+            <td><span class="b-no-icon">✗</span></td>
+          </tr>
+          <tr class="price-row">
+            <td>Cost to Rider</td>
+            <td class="cruizr-col"><span class="price-us">Free / ₹159/m</span></td>
+            <td><span class="price-oth">Free</span></td>
+            <td><span class="price-oth">₹3,500+/yr</span></td>
+            <td><span class="price-high">₹11K – ₹46K+</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-  <div class="moat-bar">
-    <div class="moat-tag">The White Space</div>
-    <div class="moat-text">
-      <strong>Hardware brands won't cannibalize ₹30K+ devices,</strong> and Western ride apps ignore Indian pricing and off-grid group mesh—giving CRUIZR a defensible wedge into India's riding clubs.
+    <!-- Right: Bento Edge Cards -->
+    <div class="side-bento">
+      <div class="bento-card bento-purple">
+        <div>
+          <span class="tag-sticker">The White Space</span>
+          <h3>Defensible Wedge Into India's Clubs</h3>
+          <p><b>Hardware brands won't cannibalize ₹30K+ devices,</b> and Western ride apps ignore Indian pricing and off-grid group mesh—giving CRUIZR a defensible wedge into India's riding clubs.</p>
+        </div>
+      </div>
+
+      <div class="bento-card bento-orange">
+        <div>
+          <span class="tag-sticker">Zero-Hardware Edge</span>
+          <div class="big-stat">FREE / ₹159/M</div>
+          <p>Replaces <b>₹11K–₹46K+</b> Sena/Cardo hardware and <b>₹3,500+/yr</b> Western ride apps with one smartphone app.</p>
+        </div>
+      </div>
     </div>
   </div>
 

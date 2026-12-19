@@ -4,28 +4,23 @@
 <meta charset="UTF-8">
 <title>CRUIZR – The Solution &amp; USP</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --mute: #9ba3b0;
-  --or: #E85D26;
-  --cy: #00D2FF;
-  --gr: #22c55e;
-  --red: #ef4444;
+  --purple: #6222E6;
+  --lime: #B4F000;
+  --orange: #F24E1E;
+  --black: #111111;
+  --white: #FFFFFF;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #07090c; overflow: hidden; }
+html, body { height: 100%; background: #111111; overflow: hidden; }
 body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--white);
 }
 
 #stage {
@@ -34,28 +29,12 @@ body {
   flex: none;
   transform-origin: center;
   position: relative;
-  padding: 58px 104px 48px;
+  padding: 54px 96px 46px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background:
-    radial-gradient(920px 520px at 8% -10%, rgba(0, 210, 255, 0.14), transparent 65%),
-    radial-gradient(760px 460px at 94% 108%, rgba(232, 93, 38, 0.14), transparent 62%),
-    linear-gradient(180deg, #11151c 0%, #0d1015 100%);
+  background: var(--purple);
   overflow: hidden;
-}
-
-/* Subtle engineering grid */
-#stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 75%);
-  pointer-events: none;
 }
 
 /* Top bar */
@@ -63,146 +42,108 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 2;
 }
-.eye-wrap {
-  display: flex;
+.eye-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--lime);
 }
-.dot {
+.eye-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--cy);
-  box-shadow: 0 0 14px var(--cy);
-}
-.eye {
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 4.5px;
-  color: var(--cy);
+  background: var(--lime);
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  color: #7d8696;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.72);
 }
-.brand strong { color: var(--text); }
-.brand .sep { width: 1px; height: 20px; background: var(--line); }
+.brand strong { color: var(--white); }
+.brand .sep { width: 2px; height: 18px; background: rgba(255, 255, 255, 0.25); }
 
-/* Hero header */
+/* Hero */
 .hero {
-  position: relative;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 h1 {
-  font: 800 68px/1.08 'Sora', sans-serif;
-  letter-spacing: -1.5px;
-  margin-bottom: 10px;
+  font-family: 'Anton', sans-serif;
+  font-size: 92px;
+  line-height: 0.98;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
 }
-h1 span {
-  background: linear-gradient(90deg, #00D2FF 0%, #5eead4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.sticker {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--black);
+  padding: 4px 22px;
+  border-radius: 14px;
+  transform: rotate(-2deg);
+  margin: 0 6px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.22);
 }
 .sub {
   font-size: 26px;
-  font-weight: 400;
-  color: var(--mute);
-  max-width: 1220px;
-}
-
-/* Animated highway stage */
-.road {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(180deg, #0b0e13 0%, #121720 100%);
-  border: 1px solid rgba(0, 210, 255, 0.22);
-  border-radius: 26px;
-  height: 248px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(0, 210, 255, 0.12);
-}
-.road svg { display: block; width: 100%; height: 100%; }
-
-/* Highway & Mesh animations */
-.dash { animation: dash 0.9s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -72; } }
-
-.mesh-flow { animation: meshFlow 1.2s linear infinite; }
-@keyframes meshFlow { to { stroke-dashoffset: -28; } }
-
-.convoy { animation: convoyMove 8.5s linear infinite; }
-@keyframes convoyMove {
-  0%   { transform: translateX(-420px); opacity: 0; }
-  8%   { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateX(1580px); opacity: 0; }
-}
-
-.vox-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: voxPulse 1.8s ease-out infinite;
-}
-.vox-ring-2 { animation-delay: 0.9s; }
-@keyframes voxPulse {
-  from { transform: scale(0.45); opacity: 0.9; }
-  to   { transform: scale(2.2); opacity: 0; }
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 1280px;
 }
 
 /* 4 Feature Cards */
 .grid {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  gap: 24px;
 }
 .card {
-  position: relative;
-  background: linear-gradient(180deg, rgba(28, 34, 43, 0.92) 0%, rgba(20, 25, 32, 0.95) 100%);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 24px 26px 26px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  padding: 32px 28px 30px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-  overflow: hidden;
+  justify-content: space-between;
+  min-height: 390px;
 }
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--cy), #5eead4);
+.card.featured {
+  background: rgba(0, 0, 0, 0.34);
+  border-color: var(--lime);
 }
-.card.accent::before {
-  background: linear-gradient(90deg, var(--or), #ff8a5b);
-}
-
-.top {
+.card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 .ic {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: rgba(0, 210, 255, 0.12);
-  border: 1px solid rgba(0, 210, 255, 0.28);
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--lime);
+  color: var(--black);
   display: grid;
   place-items: center;
 }
-.card.accent .ic {
-  background: rgba(232, 93, 38, 0.14);
-  border-color: rgba(232, 93, 38, 0.3);
+.card.featured .ic {
+  background: var(--orange);
+  color: var(--white);
 }
 .meta {
   display: flex;
@@ -210,100 +151,98 @@ h1 span {
   gap: 10px;
 }
 .pill {
-  font: 600 16px 'Inter', sans-serif;
-  padding: 5px 13px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
   border-radius: 99px;
-  background: rgba(34, 197, 94, 0.12);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
 }
-.card.accent .pill {
-  background: rgba(232, 93, 38, 0.14);
-  color: #ff9d76;
-  border-color: rgba(232, 93, 38, 0.3);
+.card.featured .pill {
+  background: var(--lime);
+  color: var(--black);
 }
 .num {
-  font: 700 17px 'Sora', sans-serif;
-  color: #4f5866;
+  font-family: 'Anton', sans-serif;
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.4);
 }
-
-h3 {
-  font: 700 28px/1.2 'Sora', sans-serif;
-  margin-bottom: 10px;
-  letter-spacing: -0.4px;
+.card h3 {
+  font-family: 'Anton', sans-serif;
+  font-size: 38px;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 14px;
 }
 .card p {
   font-size: 21px;
-  line-height: 1.46;
-  color: var(--mute);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.84);
+  font-weight: 500;
 }
-.card b {
-  color: var(--text);
-  font-weight: 600;
-}
-.card .hl {
-  color: #5eead4;
-  font-weight: 700;
+.card b, .card .hl {
+  color: var(--lime);
+  font-weight: 800;
 }
 
 /* USP Highlight Strip */
 .usp-bar {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(90deg, rgba(232, 93, 38, 0.16) 0%, rgba(22, 27, 34, 0.94) 38%, rgba(0, 210, 255, 0.12) 100%);
-  border: 1px solid rgba(232, 93, 38, 0.42);
-  border-radius: 20px;
-  padding: 20px 28px;
+  background: var(--black);
+  border-radius: 28px;
+  padding: 26px 34px;
   display: flex;
   align-items: center;
-  gap: 24px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  gap: 28px;
 }
 .usp-badge {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 18px 'Sora', sans-serif;
-  letter-spacing: 2px;
+  display: inline-block;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(90deg, var(--or), #ff7a45);
-  padding: 10px 20px;
+  color: var(--black);
+  background: var(--lime);
+  padding: 10px 22px;
   border-radius: 12px;
+  transform: rotate(-2deg);
 }
 .usp-text {
   font-size: 22px;
   line-height: 1.4;
-  color: #dce3ee;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
 }
 .usp-text strong {
-  color: #ffffff;
-  font-weight: 700;
+  color: var(--white);
+  font-weight: 800;
 }
 
 /* Footer */
 .foot {
-  position: relative;
-  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 18px;
-  color: #636c7a;
+  font-size: 17px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.68);
 }
 .foot-tag {
-  color: #8b94a3;
-  font-weight: 500;
+  color: var(--white);
+  font-weight: 800;
 }
 </style>
 </head>
 <body>
 <div id="stage">
   <div class="topbar">
-    <div class="eye-wrap">
-      <span class="dot"></span>
-      <div class="eye">THE SOLUTION &amp; USP</div>
+    <div class="eye-pill">
+      <span class="eye-dot"></span>
+      <span>THE SOLUTION &amp; USP</span>
     </div>
     <div class="brand">
       <strong>CRUIZR</strong>
@@ -313,119 +252,66 @@ h3 {
   </div>
 
   <div class="hero">
-    <h1>CRUIZR: <span>Zero-Hardware</span> Convoy Intelligence</h1>
+    <h1>CRUIZR: <span class="sticker">ZERO-HARDWARE</span> CONVOY INTELLIGENCE</h1>
     <p class="sub">One smartphone app that keeps every rider linked, hands-free, and protected—even with zero signal.</p>
-  </div>
-
-  <div class="road">
-    <svg viewBox="0 0 1712 248" aria-label="Animated highway showing 4 motorcycles riding together through a network dead zone while staying connected via BLE Mesh and VOX intercom">
-      <defs>
-        <linearGradient id="deadGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.11"/>
-          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.02"/>
-        </linearGradient>
-        <linearGradient id="beamCy" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#00D2FF" stop-opacity="0"/>
-        </linearGradient>
-        <g id="bike">
-          <circle cx="-22" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
-          <circle cx="24" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
-          <path d="M-22 0 L-6 -20 L16 -20 L24 0 M-6 -20 L4 -34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="-8" y="-46" width="20" height="22" rx="8" fill="currentColor"/>
-          <circle cx="8" cy="-56" r="10" fill="currentColor"/>
-        </g>
-      </defs>
-
-      <!-- Same Dead Zone, now bridged -->
-      <rect x="480" y="18" width="520" height="212" rx="22" fill="url(#deadGrad)" stroke="rgba(239,68,68,0.45)" stroke-width="2" stroke-dasharray="10 8"/>
-      <text x="740" y="48" fill="#fca5a5" font-family="Sora,sans-serif" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="2" opacity="0.85">NO CELLULAR SIGNAL · BRIDGED BY BLE MESH</text>
-
-      <!-- Road Surface -->
-      <rect x="0" y="154" width="1712" height="74" fill="#141922"/>
-      <line x1="0" y1="154" x2="1712" y2="154" stroke="#2c3545" stroke-width="2.5"/>
-      <line x1="0" y1="228" x2="1712" y2="228" stroke="#2c3545" stroke-width="2.5"/>
-      <line class="dash" x1="0" y1="191" x2="1712" y2="191" stroke="#475366" stroke-width="4" stroke-dasharray="40 32"/>
-
-      <!-- Synced 4-Bike Convoy with Mesh Links + VOX Pulse -->
-      <g class="convoy">
-        <!-- Headlight beam on lead bike -->
-        <polygon points="442,166 530,150 530,192" fill="url(#beamCy)"/>
-
-        <!-- Glowing BLE Mesh connecting all 4 helmets -->
-        <line x1="118" y1="132" x2="418" y2="132" stroke="rgba(0,210,255,0.28)" stroke-width="10" stroke-linecap="round"/>
-        <line class="mesh-flow" x1="118" y1="132" x2="418" y2="132" stroke="#5eead4" stroke-width="3.5" stroke-dasharray="14 14" stroke-linecap="round"/>
-
-        <!-- VOX Voice Pulse over convoy -->
-        <circle class="vox-ring" cx="268" cy="132" r="24" fill="none" stroke="#00D2FF" stroke-width="2.5"/>
-        <circle class="vox-ring vox-ring-2" cx="268" cy="132" r="24" fill="none" stroke="#5eead4" stroke-width="2"/>
-
-        <!-- 4 Synced Motorcycles -->
-        <use href="#bike" x="110" y="184" style="color:#E85D26"/>
-        <use href="#bike" x="210" y="184" style="color:#4ade80"/>
-        <use href="#bike" x="310" y="184" style="color:#5eead4"/>
-        <use href="#bike" x="410" y="184" style="color:#00D2FF"/>
-
-        <!-- Live Status Pill floating above convoy -->
-        <rect x="112" y="66" width="312" height="36" rx="18" fill="rgba(16, 38, 46, 0.92)" stroke="#00D2FF" stroke-width="1.8"/>
-        <circle cx="134" cy="84" r="5" fill="#4ade80"/>
-        <text x="278" y="90" fill="#e2f8ff" font-family="Sora,sans-serif" font-weight="700" font-size="16" text-anchor="middle">VOX + BLE MESH · 4/4 SYNCED</text>
-      </g>
-
-      <!-- Right-side status badge -->
-      <rect x="1420" y="28" width="262" height="36" rx="18" fill="rgba(34,197,94,0.12)" stroke="rgba(34,197,94,0.35)" stroke-width="1.5"/>
-      <text x="1551" y="52" fill="#4ade80" font-family="Sora,sans-serif" font-weight="700" font-size="15" text-anchor="middle" letter-spacing="1">ZERO DROPPED RIDERS</text>
-    </svg>
   </div>
 
   <div class="grid">
     <div class="card">
-      <div class="top">
-        <div class="ic">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <div>
+        <div class="card-top">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          </div>
+          <div class="meta"><span class="pill">Coordination</span><span class="num">01</span></div>
         </div>
-        <div class="meta"><span class="pill">Coordination</span><span class="num">01</span></div>
+        <h3>Live Convoy Radar</h3>
       </div>
-      <h3>Live Convoy Radar</h3>
       <p>Shared real-time map with <b>3D rider markers</b>, turn-by-turn nav, and a glove-friendly HUD.</p>
     </div>
 
-    <div class="card accent">
-      <div class="top">
-        <div class="ic">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E85D26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+    <div class="card featured">
+      <div>
+        <div class="card-top">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <div class="meta"><span class="pill">Hands-Free</span><span class="num">02</span></div>
         </div>
-        <div class="meta"><span class="pill">Hands-Free</span><span class="num">02</span></div>
+        <h3>VOX Smart Intercom</h3>
       </div>
-      <h3>VOX Smart Intercom</h3>
       <p><span class="hl">Voice-activated (VOX)</span> talk starts automatically—replacing ₹8,500–₹45,000+ hardware.</p>
     </div>
 
     <div class="card">
-      <div class="top">
-        <div class="ic">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      <div>
+        <div class="card-top">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </div>
+          <div class="meta"><span class="pill">Safety</span><span class="num">03</span></div>
         </div>
-        <div class="meta"><span class="pill">Safety</span><span class="num">03</span></div>
+        <h3>Crash &amp; SOS Alerts</h3>
       </div>
-      <h3>Crash &amp; SOS Alerts</h3>
       <p>Automated crash and stopped-rider detection broadcasts <b>instant SOS alerts</b> to the group.</p>
     </div>
 
     <div class="card">
-      <div class="top">
-        <div class="ic">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+      <div>
+        <div class="card-top">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+          </div>
+          <div class="meta"><span class="pill">Off-Grid</span><span class="num">04</span></div>
         </div>
-        <div class="meta"><span class="pill">Off-Grid</span><span class="num">04</span></div>
+        <h3>BLE Mesh Network</h3>
       </div>
-      <h3>BLE Mesh Network</h3>
       <p>Bluetooth LE local mesh keeps voice comms and SOS active even with <span class="hl">zero signal</span>.</p>
     </div>
   </div>
 
   <div class="usp-bar">
-    <div class="usp-badge">★ Core USP</div>
+    <div class="usp-badge">★ CORE USP</div>
     <div class="usp-text">
       <strong>Zero-Hardware, Hands-Free &amp; Off-Grid:</strong> Unlike Google Maps, WhatsApp, or costly Sena/Cardo units, CRUIZR turns any smartphone into a VOX mesh intercom, safety shield, and riding club hub.
     </div>

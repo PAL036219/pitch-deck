@@ -1,361 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>CRUIZR – Thank You</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<style>
-:root {
-  color-scheme: dark;
-  --bg: #0e1116;
-  --surface: #161b22;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --mute: #9ba3b0;
-  --or: #E85D26;
-  --am: #ff9d42;
-  --cy: #00D2FF;
-  --gr: #22c55e;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #07090c; overflow: hidden; }
-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--text);
-}
+  <meta charset="UTF-8">
+  <title>CRUIZR – Thank You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --offwhite: #F4F4F5;
+      --black: #111111;
+      --purple: #6222E6;
+      --orange: #F24E1E;
+      --lime: #B4F000;
+    }
 
-#stage {
-  width: 1920px;
-  height: 1080px;
-  flex: none;
-  transform-origin: center;
-  position: relative;
-  padding: 56px 104px 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background:
-    radial-gradient(960px 560px at 50% 40%, rgba(232, 93, 38, 0.16), transparent 62%),
-    radial-gradient(780px 480px at 88% 92%, rgba(0, 210, 255, 0.12), transparent 60%),
-    radial-gradient(640px 420px at 12% 14%, rgba(34, 197, 94, 0.08), transparent 60%),
-    linear-gradient(180deg, #11151c 0%, #0b0e13 100%);
-  overflow: hidden;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Subtle engineering grid */
-#stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.65), transparent 78%);
-  pointer-events: none;
-}
+    html,
+    body {
+      height: 100%;
+      background: #111111;
+      overflow: hidden;
+    }
 
-/* Top bar */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-  z-index: 2;
-}
-.eye-wrap {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--or);
-  box-shadow: 0 0 14px var(--or);
-}
-.eye {
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 4.5px;
-  color: var(--or);
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font: 700 20px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  color: #7d8696;
-}
-.brand strong { color: var(--text); }
-.brand .sep { width: 1px; height: 20px; background: var(--line); }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--black);
+    }
 
-/* Centerpiece */
-.center {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin: auto 0;
-}
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      flex: none;
+      transform-origin: center;
+      position: relative;
+      padding: 36px;
+      background: var(--black);
+      display: flex;
+      overflow: hidden;
+    }
 
-.qa-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 18px 'Sora', sans-serif;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #5eead4;
-  background: rgba(0, 210, 255, 0.1);
-  border: 1px solid rgba(0, 210, 255, 0.35);
-  padding: 10px 24px;
-  border-radius: 99px;
-  margin-bottom: 28px;
-}
-.qa-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 12px #4ade80;
-}
+    /* Thick white rounded cutout frame */
+    .cutout-frame {
+      flex: 1;
+      background: var(--white);
+      border-radius: 36px;
+      padding: 44px 72px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
 
-.logo-title {
-  font: 800 128px/1 'Sora', sans-serif;
-  letter-spacing: 8px;
-  color: #ffffff;
-  margin-bottom: 20px;
-  text-shadow: 0 18px 60px rgba(232, 93, 38, 0.25);
-}
-.logo-title span {
-  background: linear-gradient(90deg, #ff8a5b 0%, #E85D26 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-.tagline {
-  font: 600 36px/1.3 'Sora', sans-serif;
-  color: #e2e8f0;
-  margin-bottom: 14px;
-}
-.sub {
-  font-size: 24px;
-  color: var(--mute);
-  max-width: 920px;
-  margin-bottom: 42px;
-}
+    .eye-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--purple);
+      color: var(--white);
+      font: 800 16px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
 
-/* Subtle Animated Mesh Line */
-.mesh-viz {
-  width: 820px;
-  height: 54px;
-  margin-bottom: 44px;
-}
-.mesh-flow { animation: meshFlow 1.6s linear infinite; }
-@keyframes meshFlow { to { stroke-dashoffset: -36; } }
-.pulse-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulseRing 2.2s ease-out infinite;
-}
-@keyframes pulseRing {
-  from { transform: scale(0.6); opacity: 0.9; }
-  to   { transform: scale(2.2); opacity: 0; }
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font: 800 18px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 2.5px;
+      color: var(--black);
+    }
 
-/* 3 Proof Pills */
-.proof-row {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.proof-pill {
-  background: rgba(22, 27, 36, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 16px 28px;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-}
-.proof-pill strong {
-  font: 800 28px 'Sora', sans-serif;
-  color: #4ade80;
-}
-.proof-pill span {
-  font: 500 19px 'Inter', sans-serif;
-  color: #cbd5e1;
-}
+    .brand .num {
+      background: var(--lime);
+      border: 2px solid var(--black);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
 
-/* Bottom Contact Card */
-.contact-bar {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(90deg, rgba(26, 32, 41, 0.94) 0%, rgba(18, 22, 29, 0.98) 100%);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--or);
-  border-radius: 24px;
-  padding: 26px 36px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
-}
+    /* Centerpiece */
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: auto 0;
+    }
 
-.founder-block {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.avatar {
-  width: 66px;
-  height: 66px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--or), #ff8a5b);
-  display: grid;
-  place-items: center;
-  font: 800 24px 'Sora', sans-serif;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(232, 93, 38, 0.3);
-}
-.founder-block h3 {
-  font: 800 26px 'Sora', sans-serif;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
-.founder-block p {
-  font-size: 18px;
-  color: var(--mute);
-}
+    .qa-badge {
+      display: inline-block;
+      font: 800 18px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--lime);
+      color: var(--black);
+      border: 3px solid var(--black);
+      padding: 10px 24px;
+      border-radius: 12px;
+      transform: rotate(-2deg);
+      box-shadow: 5px 5px 0px var(--black);
+      margin-bottom: 24px;
+    }
 
-.links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.link-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 22px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font: 600 18px 'Inter', sans-serif;
-  color: #f1f5f9;
-}
-.link-pill.play {
-  background: rgba(34, 197, 94, 0.12);
-  border-color: rgba(34, 197, 94, 0.35);
-  color: #bbf7d0;
-}
+    .logo-title {
+      font: 400 160px/0.92 'Anton', sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 18px;
+    }
 
-/* Footer */
-.foot {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 17px;
-  color: #636c7a;
-}
-.foot-tag {
-  color: #8b94a3;
-  font-weight: 500;
-}
-</style>
+    .logo-title span {
+      color: var(--orange);
+    }
+
+    .tagline {
+      font: 800 34px/1.25 'Plus Jakarta Sans', sans-serif;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 22px;
+      font-weight: 600;
+      color: #4B5563;
+      max-width: 880px;
+      margin-bottom: 36px;
+    }
+
+    /* 4 Proof Pills */
+    .proof-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .proof-pill {
+      background: var(--offwhite);
+      border: 3px solid var(--black);
+      border-radius: 18px;
+      padding: 14px 26px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      box-shadow: 5px 5px 0px var(--black);
+    }
+
+    .proof-pill strong {
+      font: 400 34px/1 'Anton', sans-serif;
+      color: var(--purple);
+    }
+
+    .proof-pill span {
+      font: 700 18px 'Plus Jakarta Sans', sans-serif;
+      color: var(--black);
+    }
+
+    /* Bottom Contact Card */
+    .contact-bar {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 26px;
+      padding: 24px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .founder-block {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--orange);
+      border: 2px solid var(--white);
+      display: grid;
+      place-items: center;
+      font: 400 30px 'Anton', sans-serif;
+      color: var(--white);
+    }
+
+    .founder-block h3 {
+      font: 800 26px 'Plus Jakarta Sans', sans-serif;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .founder-block p {
+      font-size: 17px;
+      font-weight: 500;
+      color: #D1D5DB;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      font: 700 17px 'Plus Jakarta Sans', sans-serif;
+      color: var(--white);
+    }
+
+    .link-pill.play {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--black);
+    }
+
+    /* Footer */
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #6B7280;
+    }
+  </style>
 </head>
+
 <body>
-<div id="stage">
-  <div class="topbar">
-    <div class="eye-wrap">
-      <span class="dot"></span>
-      <div class="eye">THANK YOU</div>
-    </div>
-    <div class="brand">
-      <strong>CRUIZR</strong>
-      <span class="sep"></span>
-      <span>11</span>
-    </div>
-  </div>
+  <div id="stage">
+    <div class="cutout-frame">
+      <div class="topbar">
+        <div class="eye-pill">THANK YOU</div>
+        <div class="brand">
+          <span>CRUIZR</span>
+          <span class="num">11</span>
+        </div>
+      </div>
 
-  <div class="center">
-    <div class="qa-badge">
-      <span class="qa-dot"></span>
-      <span>Thank You · Open for Q&amp;A</span>
-    </div>
+      <div class="center">
+        <div class="qa-badge">Thank You · Open for Q&amp;A</div>
 
-    <div class="logo-title">CRUIZ<span>R</span></div>
-    <div class="tagline">Ride Together. Stay Connected. Even Off-Grid.</div>
-    <p class="sub">Building India's zero-hardware convoy intelligence and riding club ecosystem.</p>
+        <div class="logo-title">CRUIZ<span>R</span></div>
+        <div class="tagline">Ride Together. Stay Connected. Even Off-Grid.</div>
+        <p class="sub">Building India's zero-hardware convoy intelligence and riding club ecosystem.</p>
 
-    <!-- Animated BLE Mesh Horizon Callback -->
-    <svg class="mesh-viz" viewBox="0 0 820 54" fill="none" aria-hidden="true">
-      <line x1="20" y1="27" x2="800" y2="27" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
-      <line class="mesh-flow" x1="160" y1="27" x2="660" y2="27" stroke="#00D2FF" stroke-width="3" stroke-dasharray="18 18" stroke-linecap="round"/>
-      <circle cx="160" cy="27" r="7" fill="#E85D26"/>
-      <circle cx="326" cy="27" r="7" fill="#4ade80"/>
-      <circle cx="494" cy="27" r="7" fill="#5eead4"/>
-      <circle cx="660" cy="27" r="7" fill="#00D2FF"/>
-      <circle class="pulse-ring" cx="410" cy="27" r="14" stroke="#00D2FF" stroke-width="2"/>
-    </svg>
+        <div class="proof-row">
+          <div class="proof-pill"><strong>1,000+</strong><span>Play Store Downloads</span></div>
+          <div class="proof-pill"><strong>4.6 ★</strong><span>Rider Rating</span></div>
+          <div class="proof-pill"><strong>42+</strong><span>Active Riding Clubs</span></div>
+          <div class="proof-pill"><strong>₹0</strong><span>Paid Marketing</span></div>
+        </div>
+      </div>
 
-    <div class="proof-row">
-      <div class="proof-pill"><strong>1,000+</strong><span>Play Store Downloads</span></div>
-      <div class="proof-pill"><strong>4.6 ★</strong><span>Rider Rating</span></div>
-      <div class="proof-pill"><strong>42+</strong><span>Active Riding Clubs</span></div>
-      <div class="proof-pill"><strong>₹0</strong><span>Paid Marketing</span></div>
-    </div>
-  </div>
+      <div class="contact-bar">
+        <div class="founder-block">
+          <div class="avatar">AB</div>
+          <div>
+            <h3>Abhishek</h3>
+            <p>Solo Founder &amp; Java Full-Stack Developer · CRUIZR</p>
+          </div>
+        </div>
 
-  <div class="contact-bar">
-    <div class="founder-block">
-      <div class="avatar">AB</div>
-      <div>
-        <h3>Abhishek</h3>
-        <p>Solo Founder &amp; Java Full-Stack Developer · CRUIZR</p>
+        <div class="links">
+          <div class="link-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F24E1E" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>abhishek@cruizr.in</span>
+          </div>
+          <div class="link-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4F000" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect width="4" height="12" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <span>linkedin.com/in/abhishek</span>
+          </div>
+          <div class="link-pill play">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Live on Google Play</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>CRUIZR · Pitch Deck for GICRISE</span>
+        <span>Let's Ride Together</span>
       </div>
     </div>
-
-    <div class="links">
-      <div class="link-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        <span>abhishek@cruizr.in</span>
-      </div>
-      <div class="link-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-        <span>linkedin.com/in/abhishek</span>
-      </div>
-      <div class="link-pill play">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        <span>Live on Google Play</span>
-      </div>
-    </div>
   </div>
-
-  <div class="foot">
-    <span>CRUIZR · Pitch Deck for GICRISE</span>
-    <span class="foot-tag">Let's Ride Together</span>
-  </div>
-</div>
-<script>
-function fit() {
-  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
-  document.getElementById('stage').style.transform = 'scale(' + s + ')';
-}
-addEventListener('resize', fit);
-fit();
-</script>
+  <script>
+    function fit() {
+      var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+      document.getElementById('stage').style.transform = 'scale(' + s + ')';
+    }
+    addEventListener('resize', fit);
+    fit();
+  </script>
 </body>
+
 </html>
